@@ -1,0 +1,8 @@
+Wikimedia Commons photos used as tracing references (no photo is embedded in the game):
+v850: File:Oldvolvo850glside.jpg (CC BY-SA 3.0)
+audi100: File:1988 Audi 100 (Kuopio, Finland).jpg (CC BY-SA 4.0)
+impreza: File:SUBARU - PADDOCK42.jpg (CC BY-SA 4.0)
+s14: File:Nissan (11110776846).jpg (CC BY 2.0)
+caddy: File:Autofavorits - panoramio (1).jpg (CC BY 3.0)
+rx7: File:Mazda GF-FD3S RX-7 Type RS (22102316179).jpg (CC0)
+civic: File:1995-1998 Honda Civic CXi 3-door hatchback (2008-11-03).jpg (Public domain)
