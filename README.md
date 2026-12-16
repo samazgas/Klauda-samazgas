@@ -6,7 +6,7 @@ A pixel-art drag racing and car tuning game set in Latvia. It runs in the browse
 
 - Story mode: 27 stops across Latvia, each with its own boss
 - Free ride with traffic, speed cameras and police chases
-- Snow drifting with hairpins, linked corners and scores, seen from behind the car or from behind the wheel with each car's own dashboard
+- Snow drifting with real steering, gas, brake and handbrake, on forest roads or freely on a frozen lake, seen from behind the car or from behind the wheel with each car's own dashboard
 - A car radio in free ride for YouTube links, Spotify links and your own music files
 - Engine tuning, used parts and a body shop with about 100 parts
 - 34 cars
@@ -24,9 +24,9 @@ Open `index.html` in a browser. There is nothing to install or build.
 | Race | hold `↑` or `W` to rev, `Space` or `→` to launch and shift, `N` for nitrous |
 | Free ride | `W` / `S` gas and brake, `A` / `D` change lane, `E` / `Q` shift, `G` automatic, `H` horn |
 | Radio | `R` open, `1`–`6` presets, `P` pause, `N` next, `+` / `-` volume |
-| Drift | `A` / `D` or `←` / `→`, `C` changes the view |
+| Drift | `W` gas, `S` brake and reverse, `A` / `D` steer, `Space` handbrake, `C` changes the view (arrow keys work too) |
 
-Phones and tablets get touch buttons automatically.
+Phones and tablets get touch controls automatically. Use "Add to Home Screen" in the phone's browser to open the game without the address bar.
 
 ## Radio
 

@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Klauda samazgas">
+<meta name="theme-color" content="#05070c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sniedzies pēc jaudas: Klauda samazgas</title>
 <meta name="claude:search" content="A pixel-art drag racing and car tuning game set in Latvia, in English or Latvian, with detailed illustrated cars, a body shop for bumpers, skirts, spoilers, lights and neons, free-ride cruising with traffic, synthesised engine sounds and original šlāgeris-style menu music. Buy used Eastern European cars from the classifieds, fit realistic tuning parts and engine swaps, check them on a dyno, then race 1/8 and 1/4 mile in dry, wet or snowy conditions with a manual launch and shifting, or watch and bet on AI races. Includes an admin test mode with unlimited money and free cars.">
@@ -316,7 +321,6 @@ h3{color:var(--cy);text-transform:uppercase}
  .mob.free #fctrl{display:grid;grid-template:.7fr 1fr 1.5fr/repeat(4,1fr);gap:10px}.mob #fctrl .btn{font-size:22px;padding:4px}
  .mob #fAuto{grid-area:1/1}.mob #fHorn{grid-area:1/2}.mob #fDn{grid-area:1/3}.mob #fUp{grid-area:1/4}.mob #fLane{grid-area:2/1/4/3}.mob #fBrake{grid-area:2/3/3/5}.mob #fGas{grid-area:3/3/4/5}
  .mob.fauto #fAuto{grid-area:1/1/2/3}.mob.fauto #fHorn{grid-area:1/3/2/5}
- .mob #dctrl .btn{min-height:0;font-size:70px}
  .mob.racing #skip{align-self:center;margin:4px 0 12px;order:9}
  .mob.racing #rot{display:block;text-align:center;color:var(--dim);font-size:15px;margin:14px 10px 0}
  .mob.spect #skip{margin-top:auto}
@@ -334,8 +338,6 @@ h3{color:var(--cy);text-transform:uppercase}
  .mob #fBrake{right:calc(10px + env(safe-area-inset-right));bottom:calc(32% + 18px + env(safe-area-inset-bottom));width:20%;height:20%}
  .mob #fUp,.mob #fDn{bottom:calc(32% + 18px + env(safe-area-inset-bottom));width:11%;height:20%}.mob #fUp{right:calc(20% + 18px + env(safe-area-inset-right))}.mob #fDn{right:calc(31% + 26px + env(safe-area-inset-right))}
  .mob #fHorn,.mob #fAuto{bottom:calc(32% + 20px + env(safe-area-inset-bottom));width:13%;height:17%;font-size:clamp(14px,4.6vh,20px)!important}.mob #fHorn{left:calc(10px + env(safe-area-inset-left))}.mob #fAuto{left:calc(13% + 18px + env(safe-area-inset-left))}
- .mob #dctrl{gap:0}.mob #dctrl .btn{pointer-events:auto;height:100%;background:none!important;clip-path:none;display:flex;align-items:flex-end;padding:0 5% 7%;font-size:clamp(50px,20vh,90px);color:#ffb347;text-shadow:3px 3px 0 #000;opacity:.85}.mob #dR{justify-content:flex-end}
- .mob #dctrl .dn{color:#fff}
  .mob.racing #skip{position:absolute;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
  .mob.free #skip{bottom:auto;top:calc(6px + env(safe-area-inset-top))}
  .mob.drift #skip,.mob.racing:not(.free):not(.spect) #skip{bottom:auto;top:21%;left:calc(2% + env(safe-area-inset-left));transform:none}
@@ -374,6 +376,35 @@ h3{color:var(--cy);text-transform:uppercase}
 @media(orientation:landscape){.mob.free #rTog{bottom:auto;right:auto;left:calc(50% + 70px);top:calc(4px + env(safe-area-inset-top))}.mob.free.radon #radio{position:absolute;top:calc(52px + env(safe-area-inset-top));right:calc(20% + 22px + env(safe-area-inset-right));width:min(46vw,400px);padding:0}.mob.free.radon.rvid #radio{top:4px;width:min(40vw,330px)}.mob.free.radon.rvid #rTog{left:auto;right:calc(20% + 392px)}.mob.free.radon.rvid #skip{left:auto;right:calc(20% + 452px);transform:none}.mob.rvid .rrow,.mob.rvid .rbr{display:none}.mob.rvid .rside{grid-template-columns:repeat(3,1fr)}.mob.rvid .rface{grid-template-columns:52px 1fr;padding:5px 8px}.mob.rvid .rside{grid-column:1/-1}.mob.rvid #rKnob{width:50px;height:50px}.mob.radon .rrow .rb{min-height:28px}}
 .ckp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0;max-width:460px}.ckp .btn{display:grid;gap:5px;padding:6px;font-size:17px;align-content:start}.ckp img,.ckp canvas{width:100%;height:auto;display:block;border:1px solid #000}
 .free.radon:not(.mob) #toast{bottom:auto;top:12px}
+/* v24: drift pad and pedals, tidier phones */
+.drift #dctrl{display:grid}#dctrl{grid-template-columns:1.7fr 1fr 1fr 1fr;gap:12px}#dctrl .btn{min-height:72px;font-size:24px}
+#dS{position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 18px;min-height:72px;background:#0b0f1a;box-shadow:inset 0 0 0 2px #2b3550;font-size:30px;color:#ffb347;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+#dS b{font-weight:400;pointer-events:none}#dS i{position:absolute;left:50%;top:14%;bottom:14%;width:22%;margin-left:-11%;background:linear-gradient(#ffc24d,#ff8a00);pointer-events:none;border-radius:6px}#dS::before{content:'';position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:#2b3550}
+#dctrl .dn{filter:brightness(1.4)}
+#dVw{display:none}.drift #dVw{display:inline-block;margin:10px auto 0;font-size:18px;padding:6px 18px}body.drift:not(.mob) #dVw{display:none}
+.mob #cashL{display:none}.mob .stats .pill{padding:2px 9px}.mob .stats .btn{min-width:44px}.mob .opt,.mob .btn,.mob .sw{touch-action:manipulation}
+.mob .btn:focus:not(:focus-visible){outline:0}
+@media(orientation:portrait){
+ .mob #wins{display:none}.mob header{flex-wrap:nowrap;justify-content:space-between}.mob h1{font-size:clamp(15px,4.6vw,24px);min-width:0}.mob .stats{flex-wrap:nowrap;font-size:14px;gap:4px;width:auto;flex:none}.mob .stats b{font-size:18px}.mob .stats .btn{font-size:14px;padding:4px 8px;white-space:nowrap}.mob .stats .pill svg{width:18px;height:18px}
+ .mob #hud .tl,.mob #hud .tr{font-size:1.15em}
+ .mob.racing #rot{margin:8px 10px 0}
+ .mob.drift #stage{width:100%;aspect-ratio:1.28;overflow:hidden}.mob.drift #cv{height:100%;width:auto;margin-left:calc((100vw - 100vw/1.28*2.1333)/2);max-width:none}
+ .mob.racing #ctrl,.mob.racing #fctrl,.mob.racing #dctrl{flex:0 1 46vh}
+ .mob.drift #dctrl{display:grid;grid-template:1fr 1.15fr 1.6fr/1.15fr 1fr;gap:10px}
+ .mob #dS{grid-area:1/1/4/2;min-height:0}.mob #dS i{top:34%;bottom:34%}.mob #dHb{grid-area:1/2}.mob #dBr{grid-area:2/2}.mob #dGas{grid-area:3/2}.mob #dctrl .btn{font-size:24px}.mob #dctrl #dGas{font-size:34px}
+ .mob.drift #dVw{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));margin:0;font-size:15px;min-height:36px;padding:4px 14px;z-index:3}
+}
+@media(orientation:landscape){
+ .mob.drift #dctrl{display:block}
+ .mob #dS{position:absolute;pointer-events:auto;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));width:34%;height:34%;min-height:0;background:rgba(8,12,24,.28);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);border-radius:14px;color:#fff;text-shadow:2px 2px 0 #000}.mob #dS i{opacity:.75}.mob #dS::before{background:rgba(255,255,255,.3)}
+ .mob #dctrl .btn{position:absolute;pointer-events:auto;height:auto;display:block;padding:4px 8px;font-size:clamp(15px,5.4vh,26px)!important;color:#fff;background:rgba(8,12,24,.32)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);text-align:center;opacity:1;clip-path:none;border-radius:12px}
+ .mob #dctrl #dGas{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:17%;height:46%;background:rgba(255,138,0,.4)!important;box-shadow:inset 0 0 0 2px #ffb347}
+ .mob #dctrl #dBr{right:calc(17% + 18px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:14%;height:27%}
+ .mob #dctrl #dHb{right:calc(17% + 18px + env(safe-area-inset-right));bottom:calc(27% + 18px + env(safe-area-inset-bottom));width:14%;height:calc(19% - 8px)}
+ .mob #dctrl #dHb{font-size:clamp(12px,4vh,20px)!important;padding:2px}
+ .mob #dctrl .btn.dn{background:rgba(255,180,70,.65)!important}
+ .mob.drift #dVw{position:absolute;right:calc(2% + env(safe-area-inset-right));top:21%;margin:0;font-size:15px;min-height:36px;padding:4px 14px;background:rgba(5,8,15,.6);z-index:3}
+}
 </style>
 </head>
 <body>
@@ -419,7 +450,8 @@ h3{color:var(--cy);text-transform:uppercase}
     </div>
     <div class="rscr" id="rScr"></div>
   </section>
-  <div id="dctrl"><button class="btn acc" id="dL" aria-label="Steer left">◄<small>A</small></button><button class="btn acc" id="dR" aria-label="Steer right">►<small>D</small></button></div>
+  <div id="dctrl"><div id="dS" role="slider" aria-label="Steering" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><b>◄</b><i></i><b>►</b></div><button class="btn" id="dHb"><span id="dHl">HANDBRAKE</span><small>Space</small></button><button class="btn" id="dBr"><span id="dBl">BRAKE</span><small>S / ↓</small></button><button class="btn acc" id="dGas"><span id="dGl">GAS</span><small>W / ↑</small></button></div>
+  <button class="btn ghost" id="dVw" data-a="dflip">VIEW</button>
   <p id="rot"></p>
   <p id="keys"></p>
   <button class="btn ghost" id="skip" data-a="leave">Leave</button>
@@ -433,7 +465,7 @@ h3{color:var(--cy);text-transform:uppercase}
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const VER=24,$=s=>document.querySelector(s);
 const cv=$('#cv'),cx=cv.getContext('2d'),W=320,H=150,PX=11,PS=7023,G=9.81;
 let S=null;
 const T=(en,lv)=>S&&S.lang==='lv'?lv:en;
@@ -613,8 +645,9 @@ function isMobile(){if(S&&S.ctl==='mob')return true;if(S&&S.ctl==='pc')return fa
 function setMob(){MOB=isMobile();document.body.classList.toggle('mob',MOB)}
 const noKey=s=>MOB?s.replace(/ \((N|A|D)\)/,''):s;
 /* full screen and sideways while driving, where the browser allows it (Android; iPhones ignore it) */
-function goFull(){if(!MOB)return;try{const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;const p=d.requestFullscreen({navigationUI:'hide'});p&&p.then(()=>{if(mode==='garage')return endFull();const o=screen.orientation;return o&&o.lock&&o.lock('landscape')}).catch(()=>{})}catch(e){}}
-function endFull(){try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch(()=>{})}}catch(e){}}
+let WL=null;const awake=on=>{try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(mode==='garage')w.release();else WL=w}).catch(()=>{});else if(WL){WL.release();WL=null}}catch(e){}};
+function goFull(){if(!MOB)return;awake(true);try{const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;const p=d.requestFullscreen({navigationUI:'hide'});p&&p.then(()=>{if(mode==='garage')return endFull();const o=screen.orientation;return o&&o.lock&&o.lock('landscape')}).catch(()=>{})}catch(e){}}
+function endFull(){awake(false);try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch(()=>{})}}catch(e){}}
 let saveOK=true;function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveOK=true}catch(e){saveOK=false}}
 /* a save file from someone else must not be able to bring markup into the page */
 function readSave(txt){try{const j=JSON.parse(txt);if(!j||j.game!=='klauda'||!j.s)return null;const q=j.s;
@@ -1416,7 +1449,7 @@ function pStory(){const o=cur(),s=ST(),N=STORY.length,i=clamp(s.sel??s.ch,0,N-1)
   else{if(C.r.length)pan+=`<div class="meta"><span>${d<300?'201 m':'402 m'}</span><span class="wx wx${w}">${wxN(w)}</span><span>${T('Your 1/4','Tavs 1/4')} ≈ ${f2(mine.et4)} s</span></div>${w===2&&o.parts.tires!=='t4'?`<p class="warn">${T('Icy road. The locals are on winter tyres and you are not. Fit winter tyres, or wait: the weather changes after every race. Boss races are always dry.','Ceļš kā slidotava. Vietējiem ir ziemas gumijas, tev nav. Uzmet ziemenes vai pagaidi: laiks mainās pēc katra brauciena. Ar bosiem vienmēr rubās pa sausu.')}</p>`:''}
     ${C.r.map((x,k)=>{const c=stCar(i,k),won=stCity(i)[k];return`<div class="row sr"><img src="${sprite(c)}" alt=""><div class="info"><b>${won?'✓ ':''}${x[1]}</b><div class="dim">${CAR[c.id].name} · ≈ ${f2(best(wc(c),w).et4)} s</div><div class="dim">${won?'':`+${stWin(i)} ${T('rep','resp.')} · `}+${eur(stPrize(i,k))}</div></div><button class="btn${won?'':' acc'}" data-a="strace" data-v="${i}:${k}" ${nd?'disabled':''}>${won?T('Rematch','Revanšs'):T('Race','Rubīties')}</button></div>`}).join('')}`;
     else pan+=`<p>${T('No locals here. Only an empty runway, a crowd with phones and one car with its lights off.','Vietējo te nav. Tikai tukšs skrejceļš, bariņš ar telefoniem un viens vāģis ar izslēgtām lampām.')}</p>`;
-    pan+=`<div class="row sr"><div class="info"><b>${T('Snow drift','Sniega slīpēšana')}</b><div class="dim">${T('Difficulty','Grūtība')} ${i+1}/${N} · +${Math.round(10*stDrift(i))}–${Math.round(20*stDrift(i))} ${T('rep every time','resp. katru reizi')}</div></div><button class="btn" data-a="drift" data-v="${i}" ${nd?'disabled':''}>${T('Drift','Slīpēt')}</button></div>${viewPick(o)}`}
+    pan+=`<div class="row sr"><div class="info"><b>${T('Snow drift','Sniega slīpēšana')}</b><div class="dim">${T('Difficulty','Grūtība')} ${i+1}/${N} · +${Math.round(10*stDrift(i))}–${Math.round(20*stDrift(i))} ${T('rep every time','resp. katru reizi')}</div></div><button class="btn" data-a="drift" data-v="${i}" ${nd?'disabled':''}>${T('Drift','Slīpēt')}</button></div><div class="row sr"><div class="info"><b>${T('Frozen lake','Aizsalis ezers')}</b><div class="dim">${T('Drift around freely, no reputation','Slīpē, kā gribi, bez respekta')}${S.lkP?` · ${T('record','rekords')} ${S.lkP}`:''}</div></div><button class="btn" data-a="drift" data-v="lake" ${nd?'disabled':''}>${T('Frozen lake','Aizsalis ezers')}</button></div>${viewPick(o)}`}
   pan+=`</div>`;
   const see=open||beat,B=C.b;
   const boss=`<div class="ev boss"><div class="bossm">${face(B.f,!see)}<div><div class="dim">${T('Klauda list','Klaudu saraksts')} #${N-i}${beat?' · '+T('BEATEN','SAVĀKTS'):''}</div><h4>${see?stName(i,'b'):'???'}</h4>${see?`<p>${qt(beat?B.l:B.q)}</p>`:`<p class="dim">${T('Nobody here will tell you who that is yet.','Neviens tev vēl neklačosies, kas tas ir.')}</p>`}</div>${see?`<img class="bcar" src="${sprite(stCar(i,'b'))}" alt="${CAR[B.id].name}">`:''}</div>
@@ -1498,7 +1531,7 @@ function finishRace(){const r=RC;if(!r||mode!=='race')return;const L=r.lanes;
   ${op?`<p class="dim">${T('Rival mods','Pretinieka štelles')}: ${Object.values(op.o.parts).map(id=>pname(op.o,PART[id])).join(', ')||'—'}</p>`:''}
   ${notes.map(n=>`<p class="warn">${n}</p>`).join('')}
   <div class="acts">${r.story?`<button class="btn acc" data-a="storygo">${T('Back to the story','Atpakaļ uz stāstu')}</button>`:''}<button class="btn${r.story?'':' acc'}" data-a="again">${r.story&&!win?T('Try again','Pa jaunam'):test?T('Run again','Vēlreiz'):T('Race again','Vēl vienu')+(r.ev.entry&&!S.admin?' ('+eur(r.ev.entry)+')':'')}</button><button class="btn" data-a="tunego">${T('Tuning and dyno','Tjūnings un stends')}</button><button class="btn" data-a="leave">${T('Back to garage','Atpakaļ uz garāžu')}</button></div>`)}
-function leaveRace(){mode='garage';radPause();if(RAD.edit)radClose();endFull();if(DR){DR=null;driftSnow(0)}dkeys.l=dkeys.r=false;FX=[];if(RC)RC.ended=true;sirenOff();if(FR&&FR.duel)duelEnd(false,T('You left the race.','Tu aizlaidies no starta.'));if(FR){const tk=FR.tickets||0;if(tk){if(!S.admin)S.money=Math.max(0,S.money-tk);setTimeout(()=>toast(T('Speed camera fines in the post','Pastkastē štrafi no radariem')+': '+eur(tk)),60)}FR.o.km+=Math.round(FR.m.x/1000);FR.o.cond=Math.max(0,FR.o.cond-FR.m.x/1000*(FR.o.beater?.003:.0008)-FR.ovrT*.012);mtWear(FR.o,'km',FR.m.x/1000);FR=null;save()}keys.brake=false;document.body.classList.remove('racing','spect','free','drift');audioOff();render()}
+function leaveRace(){mode='garage';radPause();if(RAD.edit)radClose();endFull();if(DR){if(DR.lake&&DR.pts>(S.lkP||0)){S.lkP=Math.round(DR.pts);save()}DR=null;driftSnow(0)}dzero();FX=[];if(RC)RC.ended=true;sirenOff();if(FR&&FR.duel)duelEnd(false,T('You left the race.','Tu aizlaidies no starta.'));if(FR){const tk=FR.tickets||0;if(tk){if(!S.admin)S.money=Math.max(0,S.money-tk);setTimeout(()=>toast(T('Speed camera fines in the post','Pastkastē štrafi no radariem')+': '+eur(tk)),60)}FR.o.km+=Math.round(FR.m.x/1000);FR.o.cond=Math.max(0,FR.o.cond-FR.m.x/1000*(FR.o.beater?.003:.0008)-FR.ovrT*.012);mtWear(FR.o,'km',FR.m.x/1000);FR=null;save()}keys.brake=false;document.body.classList.remove('racing','spect','free','drift');audioOff();render()}
 
 /* AI races: watch and bet */
 function betSetup(evId){const ev=EVENTS.find(e=>e.id===evId),wx=S.wx[ev.id]||0;
@@ -1810,10 +1843,10 @@ function drawRace(dt,now){const r=RC,L=r.lanes,a=L[0].m,b=L[1]?L[1].m:null;
   $('#hm').textContent=msg}
 
 /* ---------- snow drift minigame: chase camera, A / D keep the sliding car on the road ---------- */
-const DW=640,DH=300,DF=430,DHZ=86,DHWID=5,DLOSE=4.65;
+const DW=640,DH=300,DF=430,DHZ=86,DHWID=6.5;
 const DF0=DF,DHZ0=DHZ;
 const CALM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-let DR=null;const dkeys={l:false,r:false};
+let DR=null;const dkeys={l:false,r:false,hb:false,ax:0};
 const DC={c:null,g:null,trees:null,ridge:null};
 const dmix=(a,b,t)=>{t=clamp(t,0,1);return`rgb(${Math.round(a[0]+(b[0]-a[0])*t)},${Math.round(a[1]+(b[1]-a[1])*t)},${Math.round(a[2]+(b[2]-a[2])*t)})`};
 let DFOG=[126,122,158],DP=null;
@@ -2016,8 +2049,8 @@ function ckDraw(g,o,q,mir){const A=ckArt(o),I=A.I,ox=q.ox,oy=q.oy||0,yc=I.cl[1]+
 function ckMirror(D,eye){return g=>{const P=D.P,h=D.hd+D.yaw,sx=Math.sin(h),cx_=Math.cos(h),X=300,Y0=66,F=150;
   const q=g.createLinearGradient(0,44,0,Y0+2);q.addColorStop(0,DP.s[0]);q.addColorStop(1,DP.s[2]);g.fillStyle=q;g.fillRect(190,40,220,30);g.fillStyle='#b4bfdc';g.fillRect(190,Y0,220,40);
   const pr=(x,z)=>{const dx=x-eye[0],dz=z-eye[2],d=-(dx*sx+dz*cx_);if(d<1)return null;return[X+(dx*cx_-dz*sx)/d*F,Y0+eye[1]/d*F]};
-  for(let i=0;i<26;i++){const s=D.s0-8-i*3.4,l=(i%2?1:-1)*(DHWID+5+hs(i)*9),a=pr(...P.pt(s,l));if(a){const z=F/(8+i*3.4)*7;g.fillStyle=i%3?'#203848':'#1c3140';g.beginPath();g.moveTo(a[0],a[1]-z);g.lineTo(a[0]+z*.32,a[1]);g.lineTo(a[0]-z*.32,a[1]);g.fill()}}
-  for(let i=18;i>0;i--){const a=D.s0-3-i*4,b=a+4,p=[P.pt(a,-DHWID),P.pt(a,DHWID),P.pt(b,DHWID),P.pt(b,-DHWID)].map(v=>pr(...v));if(p.some(v=>!v))continue;g.fillStyle=i%2?'#939fc4':'#8a96bc';g.beginPath();p.forEach((v,k)=>k?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.fill()}
+  if(P.lake)for(const o of P.ob){if(o.t!=='tree')continue;const a=pr(o.x,o.z);if(a&&a[0]>170&&a[0]<430){const z=(a[1]-Y0)/eye[1]*o.h;g.fillStyle='#1c3140';g.beginPath();g.moveTo(a[0],a[1]-z);g.lineTo(a[0]+z*.32,a[1]);g.lineTo(a[0]-z*.32,a[1]);g.fill()}}else for(let i=0;i<26;i++){const s=D.s0-8-i*3.4,l=(i%2?1:-1)*(DHWID+5+hs(i)*9),a=pr(...P.pt(s,l));if(a){const z=F/(8+i*3.4)*7;g.fillStyle=i%3?'#203848':'#1c3140';g.beginPath();g.moveTo(a[0],a[1]-z);g.lineTo(a[0]+z*.32,a[1]);g.lineTo(a[0]-z*.32,a[1]);g.fill()}}
+  if(!P.lake)for(let i=18;i>0;i--){const a=D.s0-3-i*4,b=a+4,p=[P.pt(a,-DHWID),P.pt(a,DHWID),P.pt(b,DHWID),P.pt(b,-DHWID)].map(v=>pr(...v));if(p.some(v=>!v))continue;g.fillStyle=i%2?'#939fc4':'#8a96bc';g.beginPath();p.forEach((v,k)=>k?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.fill()}
   g.strokeStyle='rgba(70,80,124,.8)';g.lineWidth=1.5;for(const sd of[0,1]){g.beginPath();let on=0;for(let i=D.tr.length-1;i>0;i-=2){const p=pr(...D.tr[i][sd]);if(!p){on=0;continue}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=1}g.stroke()}
   g.fillStyle='rgba(14,16,24,.92)';g.fillRect(190,90,220,14);for(const x of[232,368]){rr_(g,x-17,78,34,26,8);g.fill()}g.fillStyle='rgba(255,255,255,.10)';g.fillRect(190,44,220,5)}}
 /* small picture of the cabin for the menus */
@@ -2030,7 +2063,7 @@ function driftTrack(dif){const VM=24+.55*dif,AC=10+.45*dif,k=[];let h=0,last=0,T
   const marks=[],vAt=kk=>Math.min(VM,Math.sqrt(AC/kk)),turn=(R_,th,d,ty)=>{const kk=1/R_,n=Math.max(14,Math.round(th*R_+Math.min(10,th*R_/1.6)));marks.push({s:k.length,n,d,k:kk,ty});put(n,kk*d);last=d;T_+=n/vAt(kk)},
    gap=n=>{n=Math.round(n);put(n,0);T_+=n/(VM*.85)},dir=th=>{let d=Math.random()<.75?-last||pick([-1,1]):last||pick([-1,1]);if(Math.abs(h+d*th)>1.35)d=-d;return d};
   put(30,0);T_=1.5;
-  while(T_<26.5){const r=Math.random();
+  while(T_<21){const r=Math.random();
     if(r<.26){const th=rnd(1.3,1.9),d=h>.25?-1:h<-.25?1:dir(th);turn(rnd(19-.35*dif,25-.5*dif),Math.min(th,1.3+Math.abs(h)),d,'hair')}
     else if(r<.52){const n=pick([3,4]);let d=dir(.5);for(let i=0;i<n;i++){turn(rnd(26,36-.6*dif),rnd(.45,.75)*(i?1.25:1),d,i?'link':'ess');d=-d}}
     else if(r<.84){const th=rnd(.7,1.25);turn(rnd(38-.6*dif,62-1.5*dif),th,dir(th),'sweep')}
@@ -2046,11 +2079,11 @@ function driftTrack(dif){const VM=24+.55*dif,AC=10+.45*dif,k=[];let h=0,last=0,T
   const P={vt,tl,len:fin,max:k.length,marks,k:s=>k[clamp(Math.floor(s),0,k.length-1)]||0,x:s=>at(X,s),z:s=>at(Z,s),a:s=>at(A,s)};
   P.pt=(s,l)=>{const a=P.a(s);return[P.x(s)+Math.cos(a)*l,P.z(s)-Math.sin(a)*l]};
   // scenery
-  const ob=[],free=(x,z)=>{for(let i=0;i<X.length;i+=3)if((X[i]-x)**2+(Z[i]-z)**2<100)return false;return true};
-  for(let s=-20;s<P.max-4;s+=2.6)for(const sd of[-1,1]){if(Math.random()<.18)continue;const l=sd*(DHWID+4.6+Math.random()**1.7*18),[ox,oz]=P.pt(s+rnd(-1,1),l);if(free(ox,oz))ob.push({x:ox,z:oz,t:'tree',v:Math.floor(Math.random()*5),h:rnd(5.5,11)})}
-  for(let s=0;s<P.max-4;s+=20)for(const sd of[-1,1]){const[ox,oz]=P.pt(s,sd*(DHWID+.55));ob.push({x:ox,z:oz,t:'post',h:1})}
-  for(const m of marks){if(m.k<.019)continue;for(const u of[.3,.5,.7]){const[ox,oz]=P.pt(m.s+m.n*u,-m.d*(DHWID+3.1));ob.push({x:ox,z:oz,t:'chev',d:m.d,h:1.5})}
-    const[wx,wz]=P.pt(Math.max(4,m.s-14),DHWID+1.5);ob.push({x:wx,z:wz,t:'warn',d:m.d,h:2.3})}
+  const ob=[],free=(x,z)=>{for(let i=0;i<X.length;i+=3)if((X[i]-x)**2+(Z[i]-z)**2<150)return false;return true};
+  for(let s=-20;s<P.max-4;s+=2.6)for(const sd of[-1,1]){if(Math.random()<.18)continue;const l=sd*(DHWID+DSOFT+4.6+Math.random()**1.7*18),[ox,oz]=P.pt(s+rnd(-1,1),l);if(free(ox,oz))ob.push({x:ox,z:oz,t:'tree',v:Math.floor(Math.random()*5),h:rnd(5.5,11)})}
+  for(let s=0;s<P.max-4;s+=20)for(const sd of[-1,1]){const[ox,oz]=P.pt(s,sd*(DHWID+DSOFT+.1));ob.push({x:ox,z:oz,t:'post',h:1})}
+  for(const m of marks){if(m.k<.019)continue;for(const u of[.3,.5,.7]){const[ox,oz]=P.pt(m.s+m.n*u,-m.d*(DHWID+DSOFT+3.1));ob.push({x:ox,z:oz,t:'chev',d:m.d,h:1.5})}
+    const[wx,wz]=P.pt(Math.max(4,m.s-14),DHWID+DSOFT+1.5);ob.push({x:wx,z:wz,t:'warn',d:m.d,h:2.3})}
   P.ob=ob;return P}
 function driftArt(lv){const np=DPAL[lv%DPAL.length];if(DC.c&&DP===np)return;DP=np;DFOG=np.f;const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
   [DC.c,DC.g]=mk(DW,DH);
@@ -2061,74 +2094,106 @@ function driftArt(lv){const np=DPAL[lv%DPAL.length];if(DC.c&&DP===np)return;DP=n
     base.push(c)}
   DC.trees=base.map(b=>[0,.3,.55,.78].map(f=>{const[c,g]=mk(64,112);g.drawImage(b,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(${DFOG},${f})`;g.fillRect(0,0,64,112);return c}));
   {const[c,g]=mk(1280,46);for(const[col,b,am]of[[DP.r[0],20,9],[DP.r[1],30,12]]){g.fillStyle=col;for(let x=0;x<1280;x+=4){const y=b-am*(.5+.5*Math.sin(x*.0147)*Math.cos(x*.0049*2+b))-((x*7919)%13)*.7;g.fillRect(x,y,4,50)}}DC.ridge=c}}
-function startDrift(lv=0){const o=cur();if(noDrive(o))return toast(noDrive(o));
-  lv=clamp(lv|0,0,NC-1);const dif=lv*10/(NC-1);audioInit();driftArt(lv);GE.on=false;GE.rev=false;labStop();const s=spec(o,2),P=driftTrack(dif),gr=MU[o.parts.tires||'none'][2]-.38;
-  DR={fp:S.dview?1:0,hv:0,wr:0,sw:0,swv:0,bo:0,lv,dif,o,s,P,s0:0,v:13,x:0,vx:0,yaw:0,yv:0,st:0,t:0,cnt:2.4,state:'ready',end:0,acc:0,y:0,roll:0,pit:0,ch:0,cv:0,cs:0,zoom:0,tilt:0,shake:0,fx:[],tr:[],bump:rnd(3,5),wa:0,flakes:Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()]),
-    pk:.74*(1+.006*dif)*(1-gr*.7),A:14.5+gr*6+(s.drive==='AWD'?.6:0),damp:2.5-.055*dif,slip:.1+.02*dif,ang:s.drive==='RWD'?1.08:s.drive==='FWD'?.9:1,calm:CALM(),
-    pts:0,mul:1,side:0,hold:0,lazy:0,edge:0,maxA:0,links:0,top:1,msg:null,beep:3,voiced:false,rpm:s.idle};
-  DR.ch=P.a(4);dkeys.l=dkeys.r=false;keys.gas=keys.brake=false;FX=[];mode='drift';document.body.classList.remove('free','spect');document.body.classList.add('racing','drift');goFull();$('#modal').hidden=true;render();$('#stage').scrollIntoView({block:'nearest'})}
+/* free drifting: the car is a real body on the snow with its own position, heading, steering, gas, brake and handbrake */
+const DSOFT=1.6,DLAKE=95,wrapA=a=>a-Math.PI*2*Math.round(a/(Math.PI*2)),dzero=()=>{dkeys.l=dkeys.r=dkeys.hb=false;dkeys.ax=0;keys.gas=keys.brake=false};
+/* the frozen lake: no road, no finish, no ditch, only ice, tyre stacks and a snowbank around it */
+function driftLake(){const ob=[],st=[],pa=[];
+  for(const[x,z]of[[0,34],[-30,6],[30,6],[-16,-34],[16,-34],[-52,44],[52,44],[0,70],[-60,-30],[60,-30],[0,-72]]){st.push([x,z]);ob.push({x,z,t:'tyre',h:1.15})}
+  for(let i=0;i<190;i++){const a=i/190*6.2832+rnd(-.01,.01),r=DLAKE+5+Math.random()**1.6*26;ob.push({x:Math.sin(a)*r,z:Math.cos(a)*r,t:'tree',v:Math.floor(Math.random()*5),h:rnd(6,12)})}
+  for(let i=0;i<48;i++){const a=i/48*6.2832;ob.push({x:Math.sin(a)*(DLAKE+.6),z:Math.cos(a)*(DLAKE+.6),t:'post',h:1})}
+  for(let i=0;i<230;i++){const a=rnd(0,6.2832),r=Math.sqrt(Math.random())*(DLAKE-4),x=Math.sin(a)*r,z=Math.cos(a)*r,w=rnd(.6,3.6),l=rnd(2,9),t=rnd(-.35,.35)+.5;pa.push({x,z,c:Math.random()<.6?[182,196,224]:[140,154,190],q:[[-w,-l*.4],[w*.5,-l],[w,l*.3],[-w*.4,l]].map(([p,q])=>[x+p*Math.cos(t)+q*Math.sin(t),z-p*Math.sin(t)+q*Math.cos(t)])})}
+  return{lake:1,len:1e9,max:1e9,marks:[],ob,st,pa,k:()=>0,x:()=>0,z:s=>s,a:()=>0,pt:(s,l)=>[l,s]}}
+function startDrift(lv=0){const o=cur();if(noDrive(o))return toast(noDrive(o));const lake=lv==='lake';
+  lv=lake?0:clamp(lv|0,0,NC-1);const dif=lake?2:lv*10/(NC-1);audioInit();driftArt(lake?4:lv);GE.on=false;GE.rev=false;labStop();const s=spec(o,2),P=lake?driftLake():driftTrack(dif),gr=MU[o.parts.tires||'none'][2]-.38,hpt=s.hp*(o.cond||1)/(s.kg/1000);
+  DR={fp:S.dview?1:0,lake,hv:0,wr:0,sw:0,swv:0,bo:0,lv,dif,o,s,P,s0:0,x:0,px:0,pz:0,wx:0,wz:0,a:0,hd:0,vX:0,vZ:lake?0:9,v:lake?0:9,vf:0,vl:0,vx:0,yaw:0,yv:0,sl:0,st:0,dl:0,t:0,run:0,cnt:2.4,state:'ready',end:0,acc:0,y:0,roll:0,pit:0,ch:0,cv:0,cs:0,zoom:0,tilt:0,shake:0,fx:[],tr:[],bump:rnd(3,5),wa:0,flakes:Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()]),
+    mg:13.8-.16*dif+gr*7+(s.drive==='AWD'?.5:0),pw:clamp(3.6+hpt*.026,4.8,9),vm:clamp(24+hpt*.035,26,33)+.2*dif,loose:s.drive==='RWD'?.5:s.drive==='AWD'?.43:.37,calm:CALM(),
+    pts:0,mul:1,side:0,hold:0,lazy:0,edge:0,maxA:0,links:0,top:1,msg:null,beep:3,voiced:false,rpm:s.idle,best:0,da:0,pa:null,gas:0};
+  if(lake){DR.pz=DR.wz=-8;DR.s0=-8}
+  DR.ch=0;dzero();FX=[];mode='drift';document.body.classList.remove('free','spect');document.body.classList.add('racing','drift');goFull();$('#modal').hidden=true;render();$('#stage').scrollIntoView({block:'nearest'})}
 function driftSnow(vol){if(!AU.ctx)return;if(!DC.ns){const c=AU.ctx,b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const n=c.createBufferSource();n.buffer=b;n.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.5;const g=c.createGain();g.gain.value=0;n.connect(f);f.connect(g);g.connect(AU.master);n.start();DC.ns={f,g}}
   DC.ns.g.gain.setTargetAtTime(vol*S.evol,AU.ctx.currentTime,.06);DC.ns.f.frequency.setTargetAtTime(600+vol*5000,AU.ctx.currentTime,.06)}
 const dsay=(D,s,c,p)=>{D.msg={s,c:c||'#ffd24a',t:D.t,p}};
-/* scoring: angle x speed, more along the edge; every link from one side to the other lifts the multiplier */
-function driftScore(D,dt){const a=Math.abs(D.yaw),u=Math.abs(D.x)/DLOSE;D.maxA=Math.max(D.maxA,a);
-  if(a>.3){const sd=Math.sign(D.yaw);D.lazy=0;D.hold+=dt;D.pts+=dt*(a-.25)*57.3*D.v*.2*D.mul*(1+.7*clamp((u-.45)/.4,0,1));
-    if(sd!==D.side){if(D.side&&D.hold>.55&&D.mul<5){D.links++;D.fire=.14;AU.V[0].pop=1;if(D.links%2===0){D.mul++;D.top=Math.max(D.top,D.mul);dsay(D,pick([T('LINKED!','SASĒJI!'),T('FLICK!','PĀRMETI!'),T('SMOOTH!','SMUKI!')])+' ×'+D.mul)}tone(520+D.mul*110,.09,.035,'square')}D.side=sd;D.hold=0}
-    if(a>.85&&!D.big){D.big=1;D.pts+=40*D.mul;dsay(D,T('SIDEWAYS!','PILNĪGI ŠĶĒRSĀM!'),'#9fd8ff',40*D.mul)}if(a<.5)D.big=0}
-  else{D.lazy+=dt;if(D.lazy>.9&&D.mul>1){D.mul--;D.links=0;D.lazy=.3}}
-  if(u>.8)D.edge=Math.max(D.edge,u);else if(D.edge&&u<.6){const p=Math.round(50+(D.edge-.8)*300)*D.mul;D.edge=0;D.pts+=p;dsay(D,T('CLOSE ONE!','PA MATA TIESU!'),'#7dffb0',p);tone(1040,.1,.035,'square')}}
+/* scoring: angle x speed. Linking one side to the other lifts the multiplier. On the road only new ground counts, so circling in place earns nothing */
+function driftLose(D,s){if(D.mul>1||D.lake&&D.pts>900)dsay(D,s,'#ff7a3a');D.mul=1;D.links=0;D.side=0;D.hold=0;if(D.lake)lakeBank(D)}
+function lakeBank(D){const p=Math.round(D.pts);D.pts=0;D.mul=1;if(p>(S.lkP||0)){S.lkP=p;save();if(p>1000){dsay(D,T('NEW RECORD ','REKORDS ')+p,'#7dffb0');tone(990,.2,.04,'square')}}}
+function driftScore(D,dt){const a=Math.min(1.5,Math.abs(D.sl)),on=D.v>4.5&&a>.22,gain=D.lake||D.s0>D.best;D.best=Math.max(D.best,D.s0);if(D.v>4.5)D.maxA=Math.max(D.maxA,a);
+  if(on){const sd=Math.sign(D.sl),u=D.lake?0:Math.abs(D.x)/DHWID;D.lazy=0;D.hold+=dt;if(gain)D.pts+=dt*(a-.15)*57.3*D.v*.9*D.mul*(1+.6*clamp((u-.6)/.4,0,1));
+    if(sd!==D.side){if(D.side&&D.hold>.5&&gain&&D.mul<5){D.links++;D.fire=.14;AU.V[0].pop=1;if(D.links%2===0){D.mul++;D.top=Math.max(D.top,D.mul);dsay(D,pick([T('LINKED!','SASĒJI!'),T('FLICK!','PĀRMETI!'),T('SMOOTH!','SMUKI!')])+' ×'+D.mul)}tone(520+D.mul*110,.09,.035,'square')}D.side=sd;D.hold=0}
+    if(a>.9&&!D.big&&gain){D.big=1;D.pts+=150*D.mul;dsay(D,T('SIDEWAYS!','PILNĪGI ŠĶĒRSĀM!'),'#9fd8ff',150*D.mul)}if(a<.5)D.big=0}
+  else{D.lazy+=dt;if(D.lazy>1.4){if(D.lake){if(D.pts)lakeBank(D)}else if(D.mul>1){D.mul--;D.links=0}D.lazy=.5}}
+  // a full lap around a tyre stack, sideways
+  if(D.lake){let b=null,bd=13;for(const q of D.P.st){const d=Math.hypot(q[0]-D.px,q[1]-D.pz);if(d<bd){bd=d;b=q}}if(b!==D.pn||!on){D.pn=b;D.da=0;D.pa=null}if(b&&on){const t=Math.atan2(D.px-b[0],D.pz-b[1]);if(D.pa!=null)D.da+=wrapA(t-D.pa);D.pa=t;if(Math.abs(D.da)>6.2832){D.da=0;const p=600*D.mul;D.pts+=p;if(D.mul<5)D.mul++;D.top=Math.max(D.top,D.mul);dsay(D,T('FULL CIRCLE!','PILNS APLIS!'),'#7dffb0',p);tone(1040,.12,.04,'square')}}}}
 function tickDrift(dt){const D=DR,P=D.P;D.t+=dt;
   if(D.state==='ready'){D.cnt-=dt;const n=Math.ceil(D.cnt/.8);if(n<D.beep&&n>0){D.beep=n;tone(440,.12,.05,'square')}if(D.cnt<=0){D.state='run';tone(880,.3,.05,'square')}return}
-  const inp=D.state==='run'?(dkeys.r?1:0)-(dkeys.l?1:0):0,rt=dt*(inp*D.st<0?20:inp?13:9);
-  D.st+=clamp(inp-D.st,-rt,rt);
-  const k=P.k(D.s0),push=D.pk*k*D.v*D.v;
-  if(D.state==='run'||D.state==='won'){
-    // the corner itself swings the tail out, the steering adds to it or takes it back
-    const auto=clamp(push*.062,-.55,.55)*D.ang,ty=auto+D.st*.42*D.ang-D.vx*.018;
-    const i0=clamp(D.s0|0,0,P.vt.length-1),tv=(D.state==='won'?13:P.vt[i0])*(1-.1*Math.min(1,Math.abs(D.yaw)));D.v+=clamp(tv-D.v,-11*dt,8*dt);
-    D.s0+=D.v*dt;
-    if(D.state==='won'){D.x+=(0-D.x)*dt*1.5;D.vx*=1-dt*3}
-    else{// half of the sideways force answers at once, half comes from where the nose really points, so the car has weight
-      const nose=clamp((D.yaw-auto)/(.42*D.ang),-1.4,1.4);D.vx+=(-push+(D.st*.5+nose*.5)*D.A-D.damp*D.vx+D.slip*D.x)*dt;D.x+=D.vx*dt;
-      D.bump-=dt;if(D.bump<=0){D.bump=rnd(1.6,3.4)*(1-.03*D.dif);const b=pick([-1,1])*rnd(.4,.9)*(1+.05*D.dif);D.vx+=b;D.yv+=b*1.6;D.shake=.45}
-      driftScore(D,dt);
-      if(Math.abs(D.x)>DLOSE){D.state='ditch';D.end=D.t;D.side=Math.sign(D.x);D.vx=D.side*Math.max(3,Math.abs(D.vx)*1.1);D.shake=1;D.hit=0}
-      else if(D.s0>=P.len){D.state='won';D.end=D.t;driftWin()}}
-    D.yv+=((ty-D.yaw)*62-D.yv*9.5)*dt;D.yaw+=D.yv*dt;
-    D.roll+=((push*.011+D.st*.02)-D.roll)*dt*9;D.pit+=((D.v-tv)*.006-D.pit)*dt*8}
-  else if(D.state==='ditch'){const u=D.t-D.end;D.v=Math.max(0,D.v-17*dt);D.s0+=D.v*dt;D.x+=D.vx*dt;D.vx*=1-dt*2.2;const lim=DHWID+2.3;if(Math.abs(D.x)>lim)D.x=D.side*lim;
-    const out=clamp((Math.abs(D.x)-DHWID)/1.5,0,1);D.y=-.62*out;D.roll+=(D.side*-.42*out-D.roll)*dt*7;D.pit+=(.1*out-D.pit)*dt*6;D.yaw+=D.side*dt*Math.max(0,.9-u)*1.1;
+  const run=D.state==='run',inp=run?clamp((dkeys.r?1:0)-(dkeys.l?1:0)+(dkeys.ax||0),-1,1):0,gas=run&&keys.gas?1:0,brk=run?(keys.brake?1:0):.75,hb=run&&!!dkeys.hb;if(run)D.run+=dt;
+  const rt=dt*(dkeys.ax?14:inp*D.st<0?11:inp?5.5:7);D.st+=clamp(inp-D.st,-rt,rt);D.gas+=(gas-D.gas)*Math.min(1,dt*7);
+  const sa=Math.sin(D.a),ca=Math.cos(D.a),soft=D.lake?clamp((Math.hypot(D.px,D.pz)-DLAKE+5)/4,0,1):clamp((Math.abs(D.x)-DHWID+.4)/1.2,0,1);
+  let vf=D.vX*sa+D.vZ*ca,vl=D.vX*ca-D.vZ*sa;const v=Math.hypot(vf,vl),be=vf>1.5?Math.atan2(vl,vf):0;
+  if(D.state!=='ditch'){
+    // the front wheels follow the direction of travel by themselves, the player steers on top of that
+    const help=clamp((v-2)/5,0,1),with_=inp*be<0?1:0,dl=clamp(D.st*(.56-.008*Math.min(v,30))+be*help*(hb?.42:with_?.64+.34*clamp((Math.abs(be)-.75)/.5,0,1):.96),-.72,.72);D.dl=dl;
+    const Lf=1.25,Lr=1.35,w=Math.max(Math.abs(vf),3),dir=vf<-.5?-1:1,sat=q=>Math.sin(1.45*Math.atan(6.5*q)),mg=D.mg*(1-.3*soft);
+    const af=Math.atan2(vl+D.yv*Lf,w)-dl*dir,ar=Math.atan2(vl-D.yv*Lr,w),rg=hb?.34:1-D.gas*D.loose*(.4+.6*Math.min(1,Math.abs(D.st)+Math.abs(be)*.35));
+    const Ff=-mg*.5*sat(af)*(brk&&run?.8:1),Fr=-mg*.5*rg*sat(ar);
+    let ax=D.gas*D.pw*(1-Math.min(1,(v/D.vm)**2))*(hb?.35:1)-Ff*Math.sin(dl)*.55,ay=Ff*Math.cos(dl)+Fr;
+    if(brk)ax+=vf>.4?-7.5*brk:run?-3.6*clamp(1+vf/6,0,1):0;if(hb&&Math.abs(vf)>.3)ax-=2.6*Math.sign(vf);if(!gas&&!brk)ax-=.9*clamp(vf,-1,1);ax-=vf*(.012+soft*.75);ay-=vl*soft*.75;
+    // a held slide with the gas down keeps most of its speed
+    if(gas&&v>5){const f=.55*clamp(Math.abs(be)*1.6,0,1)*D.pw*(1-Math.min(1,(v/D.vm)**2));ax+=f*vf/v;ay+=f*vl/v}
+    D.yv+=((Ff*Math.cos(dl)*Lf-Fr*Lr)/1.75-(D.yv-clamp(ay/Math.max(v,5),-1.4,1.4))*(hb?1.4:3.1))*dt;
+    // walking pace: plain rolling
+    const sl=clamp(1-v/3.2,0,1);if(sl){ay-=vl*9*sl;D.yv+=(vf*Math.tan(dl)/2.6-D.yv)*Math.min(1,dt*10*sl)}
+    if(!D.calm||1){D.bump-=dt;if(D.bump<=0&&run){D.bump=rnd(2,4);if(v>9){D.yv+=pick([-1,1])*rnd(.05,.16)*(1+.06*D.dif);D.shake=Math.max(D.shake,.3)}}}
+    D.vX+=(ax*sa+ay*ca)*dt;D.vZ+=(ax*ca-ay*sa)*dt;D.a+=D.yv*dt;D.gy=ay;
+    D.roll+=(clamp(-ay*.0065,-.08,.08)-D.roll)*Math.min(1,dt*8);D.pit+=(clamp(-ax*.0045,-.03,.04)-D.pit)*Math.min(1,dt*7)}
+  else{const u=D.t-D.end,k=Math.max(0,1-2.1*dt);D.vX*=k;D.vZ*=k;D.a+=D.yv*dt;D.yv*=k}
+  D.px+=D.vX*dt;D.pz+=D.vZ*dt;
+  // where on the road that is
+  if(!D.lake){for(let i=0;i<2;i++){const a=P.a(D.s0);D.s0=clamp(D.s0+((D.px-P.x(D.s0))*Math.sin(a)+(D.pz-P.z(D.s0))*Math.cos(a)),-24,P.max-6)}
+    const a=P.a(D.s0),rx=Math.cos(a),rz=-Math.sin(a);D.hd=a;D.x=(D.px-P.x(D.s0))*rx+(D.pz-P.z(D.s0))*rz;D.vx=D.vX*rx+D.vZ*rz;
+    const edge=DHWID+(D.state==='ditch'?2.3+DSOFT:DSOFT),put=x=>{D.px+=(x-D.x)*rx;D.pz+=(x-D.x)*rz;D.x=x};
+    if(D.state==='run'&&Math.abs(D.x)>edge&&v>4.5&&D.vx*D.x>0&&Math.abs(D.vx)>1.6){D.state='ditch';D.end=D.t;D.side=Math.sign(D.x);const q=D.side*Math.max(3.4,Math.abs(D.vx))-D.vx;D.vX+=rx*q;D.vZ+=rz*q;D.yv*=.4;D.shake=1;D.hit=0;if(MOB&&navigator.vibrate)try{navigator.vibrate(180)}catch(e){}}
+    else if(Math.abs(D.x)>edge){const sd=Math.sign(D.x);put(sd*edge);if(D.vx*sd>0){D.vX-=rx*D.vx;D.vZ-=rz*D.vx}}
+    if(D.s0<-12){const f=D.vX*Math.sin(a)+D.vZ*Math.cos(a);if(f<0){D.vX-=Math.sin(a)*f;D.vZ-=Math.cos(a)*f}}
+    if(D.state==='run'&&D.s0>=P.len){D.state='won';D.end=D.t;driftWin()}}
+  else{const r=Math.hypot(D.px,D.pz),hit=(nx,nz,b)=>{const q=D.vX*nx+D.vZ*nz;if(q<0){D.vX-=nx*q*(1+b);D.vZ-=nz*q*(1+b);if(q<-3){D.shake=Math.min(1.2,-q*.09);tone(80,.16,Math.min(.14,-q*.012),'triangle',52);for(let i=0;i<24;i++)driftPuff(rnd(-1,1),rnd(-2,2),rnd(-3,3),rnd(1,4),rnd(.08,.25))}return q}return 0};
+    if(r>DLAKE-1.5){D.px*=(DLAKE-1.5)/r;D.pz*=(DLAKE-1.5)/r;if(hit(-D.px/r,-D.pz/r,.35)<-4)driftLose(D,T('SNOWBANK!','KUPENĀ!'))}
+    for(const q of P.st){const dx=D.px-q[0],dz=D.pz-q[1],d=Math.hypot(dx,dz);if(d<1.9&&d>.01){D.px=q[0]+dx/d*1.9;D.pz=q[1]+dz/d*1.9;if(hit(dx/d,dz/d,.4)<-2)driftLose(D,T('TYRES!','RIEPĀS!'))}}
+    D.s0=D.pz;D.x=D.px;D.vx=D.vX;D.hd=0}
+  D.v=Math.hypot(D.vX,D.vZ);const s2=Math.sin(D.a),c2=Math.cos(D.a);D.vf=D.vX*s2+D.vZ*c2;D.vl=D.vX*c2-D.vZ*s2;D.wx=D.px;D.wz=D.pz;D.yaw=wrapA(D.a-D.hd);
+  const back=D.vf<-1&&Math.abs(D.vf)>Math.abs(D.vl)*1.6;D.sl=D.v<2||back?0:-Math.atan2(D.vl,D.vf);
+  if(D.state==='run'){if(back&&D.v>6&&!D.sp){D.sp=1;driftLose(D,T('SPUN OUT!','APGRIEZA!'))}if(D.vf>2)D.sp=0;driftScore(D,dt);
+    if(soft>.3&&D.v>6&&Math.random()<dt*70)driftPuff(Math.sign(D.x)*.8,rnd(-2,2),Math.sign(D.x)*rnd(0,2),rnd(1,3.4),rnd(.08,.24))}
+  else if(D.state==='ditch'){const u=D.t-D.end,out=clamp((Math.abs(D.x)-DHWID-DSOFT)/1.5,0,1);D.y=-.62*out;D.roll+=(D.side*-.42*out*Math.cos(D.yaw)-D.roll)*dt*7;D.pit+=((.06+D.side*Math.sin(D.yaw)*.3)*out-D.pit)*dt*6;
     if(!D.hit&&out>.6){D.hit=1;D.shake=1.4;tone(70,.28,.16,'triangle',48);for(let i=0;i<60;i++)driftPuff(rnd(-1.2,1.2),rnd(-2,2.4),rnd(-3,3),rnd(2,6.5),rnd(.12,.34))}
     if(u>2.1&&!D.done){D.done=1;driftOver()}}
   if(D.state==='won'&&D.t-D.end>1.5&&!D.done){D.done=1;driftModal()}
-  D.wa+=D.v/CAR[D.o.id].r*dt;D.shake=Math.max(0,D.shake-dt*1.6);
-  // camera: a soft spring behind the car, swings out with the tail, pulls back with speed and leans into the slide
-  {const tc=P.a(D.s0+7)+D.yaw*(D.calm?.06:.2);D.cv+=((tc-D.ch)*70-D.cv*13)*dt;D.ch+=D.cv*dt;
-   D.zoom+=(clamp((D.v-14)*.13,0,2.1)-D.zoom)*Math.min(1,dt*2.5);D.cs+=(-D.yaw*(D.calm?0:.8)-D.cs)*Math.min(1,dt*4);D.tilt+=((D.calm||D.state==='ditch'?0:clamp(-D.yaw*.045,-.05,.05))-D.tilt)*Math.min(1,dt*5)}
-  // head, hands and the thing on the mirror: the driver looks into the corner, the hands wind lock against the slide
-  D.hv+=(clamp(D.yaw*.42,-.5,.5)-D.hv)*Math.min(1,dt*6);D.wr+=(clamp(-D.yaw*.9+D.st*.5,-.75,.75)*(D.state==='ditch'?.4:1)*3.1-D.wr)*Math.min(1,dt*11);
-  D.swv+=(-D.vx*.9-D.yv*.5-D.sw*38-D.swv*2.2)*dt;D.sw=clamp(D.sw+D.swv*dt,-1,1);
+  D.wa+=(hb?0:D.vf)/CAR[D.o.id].r*dt;D.shake=Math.max(0,D.shake-dt*1.6);
+  // camera: behind the car on a soft spring, turned towards where the car is really going
+  {const tc=D.a-clamp(D.sl,-1.5,1.5)*(D.calm?.9:.68);D.cv+=(wrapA(tc-D.ch)*46-D.cv*12.5)*dt;D.ch+=D.cv*dt;
+   D.zoom+=(clamp((D.v-12)*.12,0,2.1)-D.zoom)*Math.min(1,dt*2.5);D.tilt+=((D.calm||D.state==='ditch'?0:clamp(-D.sl*.035,-.035,.035))-D.tilt)*Math.min(1,dt*5)}
+  D.hv+=(clamp(D.sl*.5,-.5,.5)-D.hv)*Math.min(1,dt*6);D.wr+=(D.dl*4.6*(D.state==='ditch'?.4:1)-D.wr)*Math.min(1,dt*13);
+  D.swv+=(-(D.gy||0)*1.1-D.sw*38-D.swv*2.2)*dt;D.sw=clamp(D.sw+D.swv*dt,-1,1);
   for(const p of D.fx){p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;if(p.sm){p.vy+=.5*dt;p.r+=dt*(p.sm===1?.42:0)}else p.vy-=7*dt;p.vx*=1-1.6*dt;p.vz*=1-1.6*dt;p.l-=dt}D.fx=D.fx.filter(p=>p.l>0&&p.y>-.7)}
 // car-local point (right, up, forward) -> world
 function driftW(D,lx,ly,lz){const c0=Math.cos(D.roll),s0=Math.sin(D.roll),x=lx*c0+ly*s0,y0=-lx*s0+ly*c0,y=y0+D.y-lz*D.pit+(D.roll?Math.abs(s0)*.35:0),a=D.hd+D.yaw,ca=Math.cos(a),sa=Math.sin(a);return[D.wx+x*ca+lz*sa,y,D.wz-x*sa+lz*ca]}
-function driftPuff(lx,lz,side,up,size){const D=DR;if(D.fx.length>420||D.wx==null)return;const w=driftW(D,lx,.08,lz),a=D.hd;D.fx.push({x:w[0],y:Math.max(.05,w[1]),z:w[2],vx:Math.cos(a)*side+Math.sin(a)*D.v*.35+rnd(-.5,.5),vz:-Math.sin(a)*side+Math.cos(a)*D.v*.35+rnd(-.5,.5),vy:up,l:rnd(.35,.8),r:size})}
+function driftPuff(lx,lz,side,up,size){const D=DR;if(D.fx.length>420||D.wx==null)return;const w=driftW(D,lx,.08,lz),a=D.hd;D.fx.push({x:w[0],y:Math.max(.05,w[1]),z:w[2],vx:Math.cos(a)*side+(D.vX||0)*.35+rnd(-.5,.5),vz:-Math.sin(a)*side+(D.vZ||0)*.35+rnd(-.5,.5),vy:up,l:rnd(.35,.8),r:size})}
 function driftOuts(o){const B=body(o,false),C=o.cos||{},hw=(DWID[o.id]||1.73)/2,L=VIS[o.id].len,u=L/B.len,[x,eh]=B.EX[0],z=x*u-L/2,y=eh*u;
   if(C.ex==='stack')return[[hw*.78,y,-.5*L,0,1,-.2]];if(C.ex==='side')return[-1,1].map(q=>[q*(hw+.06),y,z,q*.5,.1,-.8]);
   if(C.ex==='dual')return[-.55,.55].map(q=>[q*hw,y,z-.08,0,.1,-1]);return[[-hw*.55,y,z-.06,0,C.ex==='can'?.3:.1,-1]]}
 function driftSmoke(D,dt,load){if(D.wx==null)return;const s=D.s,kd=smokeKind(s,load),col=kd==='petr'?['#7d8494','#959cac','#6a7080']:SMK[kd],E=D.outs||(D.outs=driftOuts(D.o)),a=D.hd+D.yaw,ca=Math.cos(a),sa=Math.sin(a),fire=D.fire>0;if(fire)D.fire-=dt;
   const rate=(kd==='coal'?45+30*s.coal:kd==='dies'?44:38)*(.35+load)/Math.sqrt(E.length);
-  for(const[lx,ly,lz,dx,dy,dz]of E){const put=(c,r,l,sp,f)=>{const w=driftW(D,lx,ly,lz),vf=dz*sp;D.fx.push({x:w[0],y:Math.max(.05,w[1]),z:w[2],vx:dx*sp*ca+vf*sa+Math.sin(D.hd)*D.v*.86+rnd(-.25,.25),vz:-dx*sp*sa+vf*ca+Math.cos(D.hd)*D.v*.86+rnd(-.25,.25),vy:dy*sp+rnd(.1,.5),l,l0:l,r,c,sm:f?2:1})};
+  for(const[lx,ly,lz,dx,dy,dz]of E){const put=(c,r,l,sp,f)=>{const w=driftW(D,lx,ly,lz),vf=dz*sp;D.fx.push({x:w[0],y:Math.max(.05,w[1]),z:w[2],vx:dx*sp*ca+vf*sa+(D.vX||0)*.86+rnd(-.25,.25),vz:-dx*sp*sa+vf*ca+(D.vZ||0)*.86+rnd(-.25,.25),vy:dy*sp+rnd(.1,.5),l,l0:l,r,c,sm:f?2:1})};
     if(D.fx.length<560&&Math.random()<dt*rate)put(pick(col),rnd(.1,.17)*(kd==='coal'?1.5:1),rnd(.6,1.1),rnd(1.2,2.6)*(.6+load));
     if(fire&&D.fx.length<600)for(let i=0;i<2;i++)put(pick(['#ff5a1a','#ffa02a','#ffe27a']),rnd(.05,.11),rnd(.07,.16),rnd(3,6),1)}}
 const DRANK=[[.85,'S'],[.6,'A'],[.35,'B'],[0,'C']];
-function driftRep(){const D=DR,sc=Math.round(D.pts),c=clamp(sc/(DPAR*(1+.09*D.dif)),0,1);return{c,sc,rank:DRANK.find(x=>c>=x[0])[1],rep:Math.round((10+c*10)*stDrift(D.lv))}}
-const DPAR=11500;
-function driftWin(){const r=driftRep();DR.res=r;r.rec=r.sc>(S.drP||0);S.rep=(S.rep||0)+r.rep;S.drW=(S.drW||0)+1;S.drP=Math.max(S.drP||0,r.sc);save();tone(660,.14,.05,'square');setTimeout(()=>tone(990,.3,.05,'square'),150)}
-function driftModal(){if(mode!=='drift')return;const r=DR.res;modal(`<h2>${T('Clean through!','Smuki izslīpēji!')}</h2><p>${T('You held the slide all the way and stayed out of the ditch.','Noturēji šķērsām līdz pašam galam un grāvī neielidoji.')}</p>
+function driftRep(){const D=DR,sc=Math.round(D.pts),c=clamp(sc/(DPAR*(1+.09*D.dif)),0,1);return{c,sc,rank:c<.05?'D':DRANK.find(x=>c>=x[0])[1],rep:c<.05?0:Math.round((10+c*10)*stDrift(D.lv))}}
+const DPAR=7500;
+function driftWin(){const r=driftRep();DR.res=r;r.rec=r.sc>(S.drF||0);S.rep=(S.rep||0)+r.rep;S.drW=(S.drW||0)+1;S.drF=Math.max(S.drF||0,r.sc);save();tone(660,.14,.05,'square');setTimeout(()=>tone(990,.3,.05,'square'),150)}
+function driftModal(){if(mode!=='drift')return;const r=DR.res;modal(`<h2>${r.rep?T('Clean through!','Smuki izslīpēji!'):T('Too straight!','Par taisnu!')}</h2><p>${r.rep?T('You made it to the finish and stayed out of the ditch.','Aizslīpēji līdz finišam un grāvī neielidoji.'):T('You got there, but you hardly slid at all. Nobody gives respect for that.','Galā tiki, bet šķērsām gandrīz nebiji. Par to respektu neviens nedod.')}</p>
   <div class="kv"><div><b>${r.rank}</b><span>${T('rank','klase')}</span></div><div><b>${r.sc}</b><span>${r.rec?T('points, new record!','punkti, rekords!'):T('points','punkti')}</span></div><div><b>×${DR.top}</b><span>${T('best combo','garākā saite')}</span></div><div><b>${Math.round(DR.maxA*57.3)}°</b><span>${T('biggest angle','lielākais leņķis')}</span></div><div><b>+${r.rep}</b><span>${T('reputation','respekts')}</span></div><div><b>★ ${S.rep}</b><span>${T('total reputation','respekts kopā')}</span></div></div>
   <div class="acts"><button class="btn acc" data-a="drift" data-v="${DR.lv}">${T('Drift again','Slīpēt vēlreiz')}</button><button class="btn" data-a="leave">${T('Back to garage','Atpakaļ uz garāžu')}</button></div>`)}
-function driftOver(){if(mode!=='drift')return;const p=Math.round(clamp(DR.s0/DR.P.len,0,1)*100);modal(`<h2>${T('In the ditch! Game over','Grāvī! Čau')}</h2><p>${T(`You made it ${p}% of the way. A man with a tractor pulls you out and says nothing. No reputation this time.`,`Aizslīpēji līdz ${p}% no ceļa. Večuks ar traktoru tevi izrauj un neko nesaka. Respekta šoreiz nebūs.`)}</p>
+function driftOver(){if(mode!=='drift')return;const p=Math.round(clamp(DR.best/DR.P.len,0,1)*100);modal(`<h2>${T('In the ditch! Game over','Grāvī! Čau')}</h2><p>${T(`You made it ${p}% of the way. A man with a tractor pulls you out and says nothing. No reputation this time.`,`Aizslīpēji līdz ${p}% no ceļa. Večuks ar traktoru tevi izrauj un neko nesaka. Respekta šoreiz nebūs.`)}</p>
   <div class="acts"><button class="btn acc" data-a="drift" data-v="${DR.lv}">${T('Try again','Pa jaunam')}</button><button class="btn" data-a="leave">${T('Back to garage','Atpakaļ uz garāžu')}</button></div>`)}
 /* the player's own car as a 3D body: profile swept across its width, real side artwork mapped on the flank */
 const DWID={a80av:1.7,zaz:1.57,raf:1.94,uaz:1.94,t4:1.84,caddy:1.7,w140:1.89,niva:1.68,v06:1.61,vaz:1.62,m412:1.55,gaz24:1.8,v09:1.65,golf2:1.67,e30:1.65};
@@ -2142,7 +2207,7 @@ function driftCar(g,D,pj){const o=D.o,v=VIS[o.id],C=o.cos||{},CA={...C},B=(()=>{
   {const hc={xenon:'150,200,255',yellow:'255,205,70',angel:'235,240,255',demon:'255,50,50',smoked:'190,190,170'}[C.hl]||'255,240,190',ha=C.hl==='smoked'?.08:C.hl?.34:.2,beam=(w0,w1,m,c,al)=>{const q=[Pl(1,0,-w0),Pl(1+m/L,0,-w1),Pl(1+m/L,0,w1),Pl(1,0,w0)];if(q.some(p=>!p))return;const gr=g.createLinearGradient((q[0][0]+q[3][0])/2,(q[0][1]+q[3][1])/2,(q[1][0]+q[2][0])/2,(q[1][1]+q[2][1])/2);gr.addColorStop(0,`rgba(${c},${al})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()};
    g.save();g.globalCompositeOperation='lighter';beam(hw*.9,3.4,15,hc,ha);if(C.roof==='bar')beam(hw,4.6,24,'255,215,110',.4);if(C.roof==='led')beam(hw,5.6,24,'190,220,255',.42);if(C.fb==='rally'||C.fb==='bull')beam(hw,3,9,'255,215,110',.26);g.restore()}
   // wheels: tyres first, the body covers their tops
-  const r=B.rr/upm,sv=cx_>hw*.9?1:cx_<-hw*.9?-1:0,lock=clamp(-D.yaw*.9+D.st*.35,-.6,.6);
+  const r=B.rr/upm,sv=cx_>hw*.9?1:cx_<-hw*.9?-1:0,lock=D.dl!=null?D.dl:clamp(-D.yaw*.9+D.st*.35,-.6,.6);
   const ring=(ax,lat,rr,st)=>{const q=[];for(let i=0;i<16;i++){const an=i/16*6.2832,dz=Math.cos(an)*rr;q.push(pj(...driftW(D,lat+Math.sin(st)*dz,r+Math.sin(an)*rr,(ax-.5)*L+Math.cos(st)*dz)))}return q};
   for(const i of[1,0])for(const sd of[-1,1]){const st=i?lock:0;for(let q=4;q>=0;q--)poly(ring(v.ax[i],sd*(hw-.03-q*.045),r,st),q%2?'#17181c':'#202127')}
   const ra=B.ra/upm,ry=r,sl0=v.sill/22-low,arches=sds=>{if(C.wb){const W_=hw+(C.wb==='chrome'?.025:.1),wd=(C.wb==='chrome'?2.4:6)/upm,col={flare:o.color||'#888888',bolt:'#26282e',chrome:'#dfe4e8'}[C.wb];for(const i of[1,0])for(const sd of sds){const P_=(a,rr_,l)=>{const y=ry+Math.sin(a)*rr_;return Pl(v.ax[i]+Math.cos(a)*rr_/L,Math.max(sl0-.05,y),sd*l)};
@@ -2215,13 +2280,12 @@ function driftCar(g,D,pj){const o=D.o,v=VIS[o.id],C=o.cos||{},CA={...C},B=(()=>{
       if(pl)for(const l of[-1,1])poly([Pl(f0-.05,y0+U-.12,l*W_),Pl(f0+.06,y0+U-.12,l*W_),Pl(f0+.06,y0+U+(C.sp==='bi'?.3:.12),l*W_),Pl(f0-.05,y0+U+(C.sp==='bi'?.3:.12),l*W_)],pl)}}}
 function drawDrift(dt,now){const D=DR,P=D.P,g=DC.g,run=D.state==='run',FP=!!D.fp,DF=FP?CKF/2:DF0,DHZ=FP?104:DHZ0;let eye=null;
   // sprays, tracks
-  D.hd=P.a(D.s0);[D.wx,D.wz]=P.pt(D.s0,D.x);
-  const slide=Math.abs(D.yaw)*1.05+Math.abs(D.vx)*.12;
-  if(D.state!=='ready'&&D.v>3){const ax=VIS[D.o.id].ax,Lc=VIS[D.o.id].len,sg=D.yaw>0?-1:1;for(const sd of[-1,1])for(const i of[0,1])if(Math.random()<dt*(14+slide*130)*(i?.4:1))driftPuff(sd*.72,(ax[i]-.5)*Lc,sg*(.6+slide*3.2)+rnd(-.4,.4),rnd(.6,1.4+slide*3.2),rnd(.05,.1+slide*.17));
-    const q=[-1,1].map(sd=>{const w=driftW(D,sd*.7,0,(ax[0]-.5)*Lc);return[w[0],w[2]]});D.tr.push(q);if(D.tr.length>110)D.tr.shift()}
-  driftSmoke(D,dt,D.state==='ready'?.35:D.state==='ditch'?0:clamp(.35+slide*.6,0,1));
+    const slide=Math.min(1.3,Math.abs(D.sl)*1.25+(dkeys.hb&&D.v>3?.3:0)+(D.gas>.5&&D.v<6?.35:0));
+  if(D.state!=='ready'&&D.v>3){const ax=VIS[D.o.id].ax,Lc=VIS[D.o.id].len,sg=D.sl>0?-1:1;for(const sd of[-1,1])for(const i of[0,1])if(Math.random()<dt*(14+slide*130)*(i?.4:1))driftPuff(sd*.72,(ax[i]-.5)*Lc,sg*(.6+slide*3.2)+rnd(-.4,.4),rnd(.6,1.4+slide*3.2),rnd(.05,.1+slide*.17));
+    const q=[-1,1].map(sd=>{const w=driftW(D,sd*.7,0,(ax[0]-.5)*Lc);return[w[0],w[2]]});D.tr.push(q);if(D.tr.length>(D.lake?420:140))D.tr.shift()}
+  driftSmoke(D,dt,D.state==='ready'?.35:D.state==='ditch'?0:clamp(.2+D.gas*.45+slide*.35,0,1));
   // camera
-  const CD=FP?4:7.1+D.zoom,cs=D.s0-CD,ca=FP?D.hd+D.yaw-D.hv:D.ch,fx_=Math.sin(ca),fz_=Math.cos(ca),sh=D.shake*.05,[ax_,az_]=P.pt(D.s0,D.x*.6+D.cs*1.3);
+  const CD=FP?4:7.1+D.zoom,ca=FP?D.a-D.hv:D.ch,fx_=Math.sin(ca),fz_=Math.cos(ca),sh=D.shake*.05,ax_=D.wx,az_=D.wz;
   D.cx=ax_-fx_*CD+Math.cos(ca)*rnd(-sh,sh);D.cz=az_-fz_*CD;D.cy=2.3+D.zoom*.12+rnd(-sh,sh)+(D.state==='ready'?Math.max(0,D.cnt-.6)*.7:0);
   if(FP){const v=VIS[D.o.id],hw=(DWID[D.o.id]||1.73)/2,van=CAR[D.o.id].body==='van',top=Math.max(...v.pts.map(p=>p[1]))/22;eye=driftW(D,-hw*.42,clamp(top*.83,1.04,1.85),van?v.len*.22:-.05*v.len);[D.cx,D.cy,D.cz]=eye;if(!D.calm)D.cy+=rnd(-sh,sh)*.4}
   const pj=(x,y,z)=>{const dx=x-D.cx,dz=z-D.cz,d=dx*fx_+dz*fz_;if(d<.5)return null;const r=dx*fz_-dz*fx_,k=DF/d;return[DW/2+r*k,DHZ+(D.cy-y)*k,k,d]};
@@ -2232,61 +2296,64 @@ function drawDrift(dt,now){const D=DR,P=D.P,g=DC.g,run=D.state==='run',FP=!!D.fp
     const off=((ca*DF)%1280+1280)%1280;for(const q of[-off,1280-off])if(q<DW&&q>-1280)g.drawImage(DC.ridge,q,DHZ-42)}
   {const gr=g.createLinearGradient(0,DHZ,0,DH);gr.addColorStop(0,`rgb(${DFOG})`);gr.addColorStop(.22,'#a9b3d4');gr.addColorStop(1,'#dfe8f8');g.fillStyle=gr;g.fillRect(0,DHZ,DW,DH-DHZ)}
   // ground strips, far to near
-  const strip=(a,b,l0,l1,c)=>{const w=[P.pt(a,l0),P.pt(a,l1),P.pt(b,l1),P.pt(b,l0)],p=w.map(q=>pj(q[0],0,q[1]));if(p.some(q=>!q)){if(!FP)return;
+  const SC=P.sc||(P.sc={}),sp=(s,l)=>{const q=SC[s]||(SC[s]=(a=>[P.x(s),P.z(s),Math.cos(a),Math.sin(a)])(P.a(s)));return[q[0]+q[2]*l,q[1]-q[3]*l]},strip=(a,b,l0,l1,c)=>quad([sp(a,l0),sp(a,l1),sp(b,l1),sp(b,l0)],c),quad=(w,c)=>{let bh=0;for(const q of w)if((q[0]-D.cx)*fx_+(q[1]-D.cz)*fz_<.7)bh++;if(bh===4)return;const p=w.map(q=>pj(q[0],0,q[1]));if(p.some(q=>!q)){
       // from inside, ground beside the car crosses the eye plane: cut it there
       const L=w.map(q=>{const dx=q[0]-D.cx,dz=q[1]-D.cz;return[dx*fz_-dz*fx_,dx*fx_+dz*fz_]}),o=[],n=.7;for(let i=0;i<4;i++){const A=L[i],B=L[(i+1)%4];if(A[1]>=n)o.push(A);if((A[1]>=n)!==(B[1]>=n)){const t=(n-A[1])/(B[1]-A[1]);o.push([A[0]+(B[0]-A[0])*t,n])}}
-      if(o.length<3)return;g.fillStyle=c;g.beginPath();o.forEach((q,i)=>{const X=DW/2+q[0]*DF/q[1],Y_=DHZ+D.cy*DF/q[1];i?g.lineTo(X,Y_):g.moveTo(X,Y_)});g.fill();return}g.fillStyle=c;g.beginPath();g.moveTo(p[0][0],p[0][1]+.6);g.lineTo(p[1][0],p[1][1]+.6);g.lineTo(p[2][0],p[2][1]);g.lineTo(p[3][0],p[3][1]);g.closePath();g.fill()};
-  const s1=Math.floor(D.s0-CD+1);for(let d=150;d>=0;){const st=d>70?4:d>26?2:1,a=s1+d,b=a+st;d-=d>70?4:d>26?2:1;if(a>P.max-3)continue;const f=clamp((a-D.s0)/135,0,1)**.8,alt=Math.floor(a/4)%2?5:0,M=(r,gg,bb)=>dmix([r+alt,gg+alt,bb+alt],DFOG,f);
-    for(const sd of[-1,1]){strip(a,b,sd*(DHWID+2.9),sd*(DHWID+4.4),M(240,246,255));strip(a,b,sd*(DHWID+1.5),sd*(DHWID+2.9),M(150,166,208));strip(a,b,sd*(DHWID+.35),sd*(DHWID+1.5),M(84,98,148));strip(a,b,sd*DHWID,sd*(DHWID+.35),M(236,243,255))}
-    strip(a,b,-DHWID,DHWID,M(158,171,203));for(const c of[-2.4,2.4])for(const q of[-.72,.72])strip(a,b,c+q-.2,c+q+.2,M(112,125,164));strip(a,b,-.22,.22,M(190,202,228))}
-  // finish stripe
-  for(let i=0;i<14;i++)for(let j=0;j<2;j++)strip(P.len+j*.7,P.len+(j+1)*.7,-DHWID+i*DHWID/7,-DHWID+(i+1)*DHWID/7,(i+j)%2?'#17181c':'#f6f7fa');
+      if(o.length<3)return;g.fillStyle=c;g.beginPath();o.forEach((q,i)=>{const X=DW/2+q[0]*DF/q[1],Y_=DHZ+D.cy*DF/q[1];i?g.lineTo(X,Y_):g.moveTo(X,Y_)});g.fill();return}g.fillStyle=c;const n0=p[0][1]+p[1][1]>p[2][1]+p[3][1]?.6:0,n1=.6-n0;g.beginPath();g.moveTo(p[0][0],p[0][1]+n0);g.lineTo(p[1][0],p[1][1]+n0);g.lineTo(p[2][0],p[2][1]+n1);g.lineTo(p[3][0],p[3][1]+n1);g.closePath();g.fill()};
+  if(P.lake){const F=(c,x,z)=>dmix(c,DFOG,clamp(Math.hypot(x-D.cx,z-D.cz)/210,0,1)**.8),ring=(r0,r1,c)=>{for(let i=0;i<72;i++){const a=i/72*6.2832,b=(i+1)/72*6.2832,sa=Math.sin(a),ca_=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b);quad([[sa*r0,ca_*r0],[sa*r1,ca_*r1],[sb*r1,cb*r1],[sb*r0,cb*r0]],F(c,sa*r0,ca_*r0))}};
+    {const gr=g.createLinearGradient(0,DHZ,0,DH);gr.addColorStop(0,`rgb(${DFOG})`);gr.addColorStop(.3,'#8fa0c4');gr.addColorStop(1,'#a9b8da');g.fillStyle=gr;g.fillRect(0,DHZ,DW,DH-DHZ)}
+    for(const q of P.pa)if((q.x-D.cx)*fx_+(q.z-D.cz)*fz_>-8&&Math.hypot(q.x-D.cx,q.z-D.cz)<120)quad(q.q,F(q.c,q.x,q.z));ring(DLAKE-4.5,DLAKE-1,[206,216,238]);ring(DLAKE-1,DLAKE+3,[240,246,255]);ring(DLAKE+3,DLAKE+34,[196,207,230])}
+  else{const al=Math.cos(ca-D.hd),band=(a,st,d)=>{const b=a+st;if(a>P.max-3||a<-27)return;const f=clamp(d/135,0,1)**.8,alt=Math.floor(a/4)%2?5:0,M=(r,gg,bb)=>dmix([r+alt,gg+alt,bb+alt],DFOG,f),E=DHWID+DSOFT;
+    for(const sd of[-1,1]){strip(a,b,sd*(E+2.9),sd*(E+4.4),M(240,246,255));strip(a,b,sd*(E+1.5),sd*(E+2.9),M(150,166,208));strip(a,b,sd*(E+.25),sd*(E+1.5),M(84,98,148));strip(a,b,sd*DHWID,sd*(E+.25),M(226,235,250))}
+    strip(a,b,-DHWID,DHWID,M(158,171,203));for(const c of[-3,3])for(const q of[-.72,.72])strip(a,b,c+q-.2,c+q+.2,M(112,125,164));strip(a,b,-.22,.22,M(190,202,228))};
+    // both ways along the road, because the car may look anywhere
+    const s1=Math.floor(D.s0);for(let d=150;d>=0;){const st=d>70?4:d>26?2:1;if(al>-.35||d<14)band(s1+d,st,d);if(al<.35||d<14)band(s1-d-st,st,d);d-=d>70?4:d>26?2:1}
+    for(let i=0;i<14;i++)for(let j=0;j<2;j++)strip(P.len+j*.7,P.len+(j+1)*.7,-DHWID+i*DHWID/7,-DHWID+(i+1)*DHWID/7,(i+j)%2?'#17181c':'#f6f7fa')}
   // own tracks in the snow
   for(const sd of[0,1])for(let i=1;i<D.tr.length;i++){const a=D.tr[i-1][sd],b=D.tr[i][sd],p=pj(a[0],0,a[1]),q=pj(b[0],0,b[1]);if(!p||!q)continue;g.strokeStyle='rgba(74,86,130,.55)';g.lineWidth=Math.max(1,.2*q[2]);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}
   // headlights follow the nose, so you see where the car is pointing
   if(FP){const w=driftW({...D,roll:0,y:0,pit:0},.4,0,VIS[D.o.id].len/2+11),c=pj(w[0],0,w[2]);if(c){g.save();g.globalCompositeOperation='lighter';g.translate(c[0],c[1]);g.scale(1,.24);const gr=g.createRadialGradient(0,0,10,0,0,300);gr.addColorStop(0,'rgba(255,220,150,.2)');gr.addColorStop(.5,'rgba(255,220,150,.1)');gr.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,300,0,7);g.fill();g.restore()}}
   else{const Lc=VIS[D.o.id].len,q=[[-.6,Lc/2],[.6,Lc/2],[5.2,32],[-5.2,32]].map(([x,z])=>{const w=driftW({...D,roll:0,y:0,pit:0},x,0,z);return pj(w[0],0,w[2])});if(q.every(Boolean)){const gr=g.createLinearGradient(q[0][0],q[0][1],(q[2][0]+q[3][0])/2,q[2][1]);gr.addColorStop(0,'rgba(255,232,170,.5)');gr.addColorStop(1,'rgba(255,232,170,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill();g.restore()}}
   // objects by depth, with the car in between
-  const vis=[];for(const o of P.ob){const dx=o.x-D.cx,dz=o.z-D.cz,d=dx*fx_+dz*fz_;if(d<1.6||d>135)continue;const r=dx*fz_-dz*fx_;if(Math.abs(r)>d*.9+8)continue;vis.push([d,o,DW/2+r*DF/d,DF/d])}
-  const cd=(D.wx-D.cx)*fx_+(D.wz-D.cz)*fz_;vis.push([cd,null]);for(const sd of[-1,1]){const q=P.pt(P.len,sd*(DHWID+.7)),d=(q[0]-D.cx)*fx_+(q[1]-D.cz)*fz_;if(sd>0&&d>1.5&&d<135){const p0=P.pt(P.len,-(DHWID+.7));vis.push([d,{t:'fin',a:p0,b:q}])}}
+  const vis=[];for(const o of P.ob){const dx=o.x-D.cx,dz=o.z-D.cz,d=dx*fx_+dz*fz_;if(d<1.6||d>(P.lake?235:135))continue;const r=dx*fz_-dz*fx_;if(Math.abs(r)>d*.9+8)continue;vis.push([d,o,DW/2+r*DF/d,DF/d])}
+  const cd=(D.wx-D.cx)*fx_+(D.wz-D.cz)*fz_;vis.push([cd,null]);if(!P.lake)for(const sd of[-1,1]){const q=P.pt(P.len,sd*(DHWID+.7)),d=(q[0]-D.cx)*fx_+(q[1]-D.cz)*fz_;if(sd>0&&d>1.5&&d<135){const p0=P.pt(P.len,-(DHWID+.7));vis.push([d,{t:'fin',a:p0,b:q}])}}
   vis.sort((a,b)=>b[0]-a[0]);
   const drawFxs=(near)=>{for(const p of D.fx){const q=pj(p.x,p.y,p.z);if(!q||(q[3]<cd)!==near)continue;g.globalAlpha=p.sm===1?.72*clamp(p.l/p.l0*1.4,0,1)*clamp((q[3]-1.5)/2.5,0,1):clamp(p.l*(p.sm?12:2.2),0,.85);g.fillStyle=p.c?p.c:p.r>.12?'#eef4ff':'#ffffff';const z=Math.max(1,p.r*q[2]);g.fillRect(q[0]-z/2,q[1]-z/2,z,z)}g.globalAlpha=1};
   for(const[d,o,X,K]of vis){if(!o){if(FP)continue;drawFxs(false);driftCar(g,D,pj);drawFxs(true);continue}
     const y=DHZ+D.cy*(K||DF/d),H_=o.h*K;
     if(o.t==='tree')g.drawImage(DC.trees[o.v][d<22?0:d<48?1:d<86?2:3],X-H_*.286,y-H_,H_*.571,H_);
+    else if(o.t==='tyre'){const w=1.5*K;for(let i=0;i<4;i++){const y0=y-H_*(i+1)/4,hh=H_/4;g.fillStyle=i%2?'#e9edf5':'#c81e2a';g.beginPath();g.ellipse(X,y0+hh*.55,w/2,Math.max(1,hh*.62),0,0,7);g.fill()}g.fillStyle='#17181c';g.beginPath();g.ellipse(X,y-H_*.96,w*.3,Math.max(1,H_*.06),0,0,7);g.fill()}
     else if(o.t==='post'){const w=Math.max(1,.12*K);g.fillStyle='#f5f7fb';g.fillRect(X-w/2,y-H_,w,H_);g.fillStyle='#1b1c22';g.fillRect(X-w/2,y-H_*.86,w,H_*.22);g.fillStyle='#ff7a3a';g.fillRect(X-w/4,y-H_*.79,Math.max(1,w/2),Math.max(1,H_*.09))}
     else if(o.t==='chev'){const w=.9*K,h=.62*K;g.fillStyle='#50535e';g.fillRect(X-w*.04,y-H_*.5,w*.08,H_*.5);g.fillStyle='#c81e2a';g.fillRect(X-w/2,y-H_,w,h);g.fillStyle='#fff';for(const u of[-.18,.16]){const s=o.d,cx0=X+u*w;g.beginPath();g.moveTo(cx0-s*w*.12,y-H_+h*.1);g.lineTo(cx0+s*w*.03,y-H_+h*.1);g.lineTo(cx0+s*w*.17,y-H_+h*.5);g.lineTo(cx0+s*w*.03,y-H_+h*.9);g.lineTo(cx0-s*w*.12,y-H_+h*.9);g.lineTo(cx0+s*w*.02,y-H_+h*.5);g.fill()}}
     else if(o.t==='warn'){const r=.5*K,yc=y-H_+r;g.fillStyle='#6a6e78';g.fillRect(X-.04*K,yc,.08*K,y-yc);const tri=(q,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(X,yc-q);g.lineTo(X+q*.95,yc+q*.65);g.lineTo(X-q*.95,yc+q*.65);g.fill()};tri(r,'#c81e2a');tri(r*.7,'#ffe14a');g.strokeStyle='#17181c';g.lineWidth=Math.max(1,.07*K);g.beginPath();g.moveTo(X-o.d*r*.1,yc+r*.4);g.lineTo(X-o.d*r*.1,yc+r*.05);g.lineTo(X+o.d*r*.2,yc-r*.2);g.stroke()}
     else if(o.t==='fin'){const A=pj(o.a[0],0,o.a[1]),B_=pj(o.b[0],0,o.b[1]),A2=pj(o.a[0],4.6,o.a[1]),B2=pj(o.b[0],4.6,o.b[1]),A3=pj(o.a[0],3.6,o.a[1]),B3=pj(o.b[0],3.6,o.b[1]);if([A,B_,A2,B2,A3,B3].every(Boolean)){g.fillStyle='#2a2c38';for(const[p,q]of[[A,A2],[B_,B2]]){const w=Math.max(1,.16*p[2]);g.fillRect(p[0]-w/2,q[1],w,p[1]-q[1])}g.fillStyle='#9e3039';g.beginPath();g.moveTo(A2[0],A2[1]);g.lineTo(B2[0],B2[1]);g.lineTo(B3[0],B3[1]);g.lineTo(A3[0],A3[1]);g.fill();g.fillStyle='#fff';g.font=`${Math.max(5,.85*A[2])|0}px "Jersey 10",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(T('FINISH','FINIŠS'),(A2[0]+B3[0])/2,(A2[1]+B3[1])/2);g.textAlign='left';g.textBaseline='alphabetic'}}}
   if(FP){const c0=cd;drawFxs(true);drawFxs(false)}
   // falling snow
-  g.fillStyle='#fff';for(const f of D.flakes){f[2]-=dt*(.25+D.v*.035);if(f[2]<=.05){f[0]=Math.random();f[1]=Math.random();f[2]=1}const k=.5/f[2],x=DW/2+(f[0]-.5)*DW*k*1.2-D.vx*8*k,y=DHZ+(f[1]-.55)*DH*k;if(x<0||x>DW||y<0||y>DH)continue;const z=clamp(1.1/f[2],1,4);g.globalAlpha=clamp(1.15-f[2],.15,.8);g.fillRect(x|0,y|0,z,z)}g.globalAlpha=1;
+  g.fillStyle='#fff';for(const f of D.flakes){f[2]-=dt*(.25+D.v*.035);if(f[2]<=.05){f[0]=Math.random();f[1]=Math.random();f[2]=1}const k=.5/f[2],x=DW/2+(f[0]-.5)*DW*k*1.2-(D.vX*fz_-D.vZ*fx_)*8*k,y=DHZ+(f[1]-.55)*DH*k;if(x<0||x>DW||y<0||y>DH)continue;const z=clamp(1.1/f[2],1,4);g.globalAlpha=clamp(1.15-f[2],.15,.8);g.fillRect(x|0,y|0,z,z)}g.globalAlpha=1;
   if(D.state==='ditch'){g.fillStyle=`rgba(8,10,24,${clamp((D.t-D.end-.9)*.5,0,.5)})`;g.fillRect(0,0,DW,DH)}
   native(()=>{const sm=cx.imageSmoothingEnabled;cx.imageSmoothingEnabled=false;const tl=FP?(D.calm?0:clamp(-D.roll*.8,-.32,.32)):D.tilt,z=1+Math.abs(tl)*1.9;cx.save();cx.translate(cv.width/2,cv.height*.62);cx.rotate(tl);cx.scale(z,z);cx.drawImage(DC.c,-cv.width/2,-cv.height*.62,cv.width,cv.height);cx.restore();cx.imageSmoothingEnabled=sm;
-    if(FP){D.bo+=((D.state==='run'?clamp(.35+slide*.6,0,1):.05)-D.bo)*Math.min(1,dt*4);ckDraw(cx,D.o,{ox:640+clamp(Math.tan(D.hv)*CKF,-440,440),oy:D.calm?0:clamp(D.pit*55,-9,9)+rnd(-1,1)*(D.shake*7+(D.v>3?.5:0)),v:D.state==='ready'?0:D.v*3.6,rpm:D.rpm,rot:D.wr,boost:D.bo,sw:D.calm?0:D.sw},ckMirror(D,eye))}
+    if(FP){D.bo+=((D.state==='run'?clamp(.05+D.gas*(.5+slide*.4),0,1):.05)-D.bo)*Math.min(1,dt*4);ckDraw(cx,D.o,{ox:640+clamp(Math.tan(D.hv)*CKF,-440,440),oy:D.calm?0:clamp(D.pit*55,-9,9)+rnd(-1,1)*(D.shake*7+(D.v>3?.5:0)),v:D.state==='ready'?0:Math.abs(D.vf)*3.6,rpm:D.rpm,rot:D.wr,boost:D.bo,sw:D.calm?0:D.sw},ckMirror(D,eye))}
     driftHud(D,now)});
   // engine + snow sound
   const v=AU.V[0],s=D.s;if(!D.voiced){voiceCar(v,s,D.o);D.voiced=true}AU.V[1].on=false;
-  const go=D.state==='run'||D.state==='won',tr=D.state==='ready'?s.idle+(s.red-s.idle)*.22:go?s.idle+(s.red-s.idle)*clamp(.42+slide*.34+.05*Math.sin(now*.004),0,.93):s.idle*.6;D.rpm+=(tr-D.rpm)*Math.min(1,dt*(go?5:3));
-  v.on=D.state!=='ditch'||D.t-D.end<1;v.rpm=Math.max(300,D.rpm);v.load=go?clamp(.45+slide*.5,0,1):.06;v.boost=s.turbo&&go?clamp(.3+slide*.5,0,1):0;v.spin=false;v.nos=false;v.vol=.8;v.pan=0;
+  const go=D.state==='run'||D.state==='won',tr=D.state==='ready'?s.idle+(s.red-s.idle)*.22:go?s.idle+(s.red-s.idle)*clamp(.12+Math.min(.3,D.v*.012)+D.gas*(.3+slide*.25)+.03*Math.sin(now*.004),0,.95):s.idle*.6;D.rpm+=(tr-D.rpm)*Math.min(1,dt*(go?5:3));
+  v.on=D.state!=='ditch'||D.t-D.end<1;v.rpm=Math.max(300,D.rpm);v.load=go?clamp(.06+D.gas*(.6+slide*.35),0,1):.06;v.boost=s.turbo&&go?clamp(D.gas*(.4+slide*.5),0,1):0;v.spin=false;v.nos=false;v.vol=.8;v.pan=0;
   driftSnow(D.v>1&&D.state!=='ready'?.03+clamp(slide,0,1.4)*.09:0)}
-function driftHud(D){const W2=cv.width,H2=cv.height,tx=(s,x,y,z,c,al)=>{cx.font=`${z}px "Jersey 10",sans-serif`;cx.textAlign=al||'left';cx.fillStyle='#0a0c18';cx.fillText(s,x+3,y+3);cx.fillStyle=c||'#fff';cx.fillText(s,x,y)};
-  const run=D.state==='run';tx(Math.round(D.state==='ready'?0:D.v*3.6)+' km/h',28,58,48);if(D.state==='ready')tx(T(...STORY[D.lv].n)+' · '+T('difficulty ','grūtība ')+(D.lv+1)+'/'+NC,W2/2,60,40,'#ffd24a','center');
-  const ad=Math.abs(D.yaw)*57.3;tx(Math.round(ad)+'°',28,100,36,ad>48?'#ff7a3a':ad>28?'#ffd24a':'#9fd8ff');cx.fillStyle='rgba(10,12,24,.7)';cx.fillRect(92,78,170,20);cx.fillStyle=ad>48?'#ff7a3a':ad>28?'#ffd24a':'#9fd8ff';cx.fillRect(95,81,164*clamp(ad/65,0,1),14);
-  const left=D.state==='ready'?D.P.tl[0]:D.P.tl[clamp(D.s0|0,0,D.P.tl.length-1)];tx(left.toFixed(1)+' s',W2-28,58,48,'#fff','right');
-  const pr=clamp(D.s0/D.P.len,0,1);cx.fillStyle='rgba(10,12,24,.7)';cx.fillRect(W2-268,76,240,14);cx.fillStyle='#ff9a1f';cx.fillRect(W2-265,79,234*pr,8);
+function driftHud(D){const pv=MOB&&innerHeight>innerWidth,W2=pv?Math.min(1280,Math.round(600*1.28)):cv.width,run=D.state==='run';cx.save();cx.translate((cv.width-W2)/2,0);
+  const tx=(s,x,y,z,c,al)=>{if(al==='center'){cx.font=`${z}px "Jersey 10",sans-serif`;const w=cx.measureText(s);if(w&&w.width>W2-40)z=Math.floor(z*(W2-40)/w.width)}cx.font=`${z}px "Jersey 10",sans-serif`;cx.textAlign=al||'left';cx.fillStyle='#0a0c18';cx.fillText(s,x+3,y+3);cx.fillStyle=c||'#fff';cx.fillText(s,x,y)};
+  tx(Math.round(D.state==='ready'?0:D.v*3.6)+' km/h',28,58,48);if(D.state==='ready')tx(D.lake?T('Frozen lake','Aizsalis ezers'):T(...STORY[D.lv].n)+' · '+T('difficulty ','grūtība ')+(D.lv+1)+'/'+NC,W2/2,pv?110:60,40,'#ffd24a','center');
+  const ad=Math.abs(D.sl)*57.3;if(D.state!=='ready')tx(Math.round(ad)+'°',28,100,36,ad>48?'#ff7a3a':ad>25?'#ffd24a':'#9fd8ff');
+  if(D.lake)tx(T('Best ','Rekords ')+(S.lkP||0),W2-28,58,40,'#fff','right');else{tx(D.run.toFixed(1)+' s',W2-28,58,48,'#fff','right');tx(Math.max(0,Math.round(D.P.len-D.s0))+' m',W2-28,100,36,'#9fd8ff','right')}
   if(D.state!=='ready'){tx(String(Math.round(D.pts)),W2/2,64,60,'#fff','center');tx('×'+D.mul,W2/2,108,44,['#97a3bd','#9fd8ff','#7dffb0','#ffd24a','#ff7a3a'][D.mul-1],'center')}
-  // balance gauge
-  const bw=520,bx=W2/2-bw/2,by=H2-30,u=clamp(D.x/DLOSE,-1,1),dan=Math.abs(u);cx.fillStyle='rgba(10,12,24,.75)';cx.fillRect(bx-4,by-4,bw+8,24);cx.fillStyle='#b3202c';cx.fillRect(bx,by,bw,16);cx.fillStyle='#e0a21e';cx.fillRect(bx+bw*.1,by,bw*.8,16);cx.fillStyle='#2f9e55';cx.fillRect(bx+bw*.28,by,bw*.44,16);
-  const px=bx+bw/2+u*bw/2;cx.fillStyle='#0a0c18';cx.fillRect(px-8,by-11,16,38);cx.fillStyle='#fff';cx.fillRect(px-5,by-8,10,32);
-  const nx=D.P.marks.find(m=>m.s+m.n*.35>D.s0),warn=run&&dan>.74&&D.x*D.vx>0;
-  if(warn)tx(noKey(D.x<0?T('STEER RIGHT! (D)','GRIEZ PA LABI! (D)'):T('STEER LEFT! (A)','GRIEZ PA KREISI! (A)')),W2/2,210,50,'#ff5a4a','center');
-  else if(run&&nx&&nx.s-D.s0<32){const hp=nx.ty==='hair',s=hp?T('HAIRPIN','MATADATA'):nx.d<0?T('LEFT','PA KREISI'):T('RIGHT','PA LABI');tx(nx.d<0?(hp?'◄◄ ':'◄ ')+s:s+(hp?' ►►':' ►'),W2/2,160,44,hp?'#ff7a3a':'#ffd24a','center')}
-  if(D.msg&&run){const q=D.t-D.msg.t;if(q<1.1){cx.globalAlpha=clamp(2.6-q*2.4,0,1);tx(D.msg.s+(D.msg.p?' +'+D.msg.p:''),W2/2,262-(D.calm?0:q*26),Math.round(54+(D.calm?0:Math.max(0,.15-q)*120)),D.msg.c,'center');cx.globalAlpha=1}}
-  if(D.state==='ready')tx(D.cnt>1.6?'3':D.cnt>.8?'2':'1',W2/2,200,130,'#ff9a1f','center'),tx(MOB?T('Hold ◄ or ► to slide, stay out of the ditch','Spied ◄ vai ►, slīpē un nelien grāvī'):T('A and D to slide: big angles, linked corners, no ditch','A un D: liels leņķis, sasieti līkumi, grāvī nelien'),W2/2,255,38,'#fff','center');
+  const nx=D.P.marks.find(m=>m.s+m.n*.35>D.s0);
+  if(run&&!D.lake&&Math.abs(D.yaw)>2&&D.v<9)tx(T('WRONG WAY','NE UZ TO PUSI'),W2/2,160,44,'#ff7a3a','center');
+  else if(run&&nx&&Math.abs(D.yaw)<1.9&&nx.s-D.s0<40){const hp=nx.ty==='hair',s=hp?T('HAIRPIN','MATADATA'):nx.d<0?T('LEFT','PA KREISI'):T('RIGHT','PA LABI');tx(nx.d<0?(hp?'◄◄ ':'◄ ')+s:s+(hp?' ►►':' ►'),W2/2,160,44,hp?'#ff7a3a':'#ffd24a','center')}
+  if(D.msg&&run){const q=D.t-D.msg.t;if(q<1.1){cx.globalAlpha=clamp(2.6-q*2.4,0,1);tx(D.msg.s+(D.msg.p?' +'+D.msg.p:''),W2/2,232-(D.calm?0:q*26),Math.round(54+(D.calm?0:Math.max(0,.15-q)*120)),D.msg.c,'center');cx.globalAlpha=1}}
+  if(D.state==='ready')tx(D.cnt>1.6?'3':D.cnt>.8?'2':'1',W2/2,200,130,'#ff9a1f','center'),tx(MOB?T('Steer left, pedals right. Handbrake kicks the tail out','Pa kreisi stūre, pa labi pedāļi. Rokene izmet pakaļu'):T('W gas · A D steer · S brake · Space handbrake','W gāze · A D stūre · S bremze · Atstarpe rokene'),W2/2,255,38,'#fff','center');
+  else if(run&&D.lake&&D.run<5)tx(T('All yours: no clock, no ditch. Circle a tyre stack for a bonus','Viss tavs: ne laika, ne grāvja. Apslīpē riepu kaudzi un dabū bonusu'),W2/2,290,36,'#fff','center');
   else if(D.state==='ditch')tx(T('INTO THE DITCH!','GRĀVĪ!'),W2/2,200,84,'#ff5a4a','center');
   else if(D.state==='won')tx(D.res.rank+' · +'+D.res.rep+' '+T('REPUTATION','RESPEKTS'),W2/2,200,76,'#ffd24a','center');
-  cx.textAlign='left'}
+  cx.restore();cx.textAlign='left'}
 
 /* ---------- free ride ---------- */
 const FLOC=[['sos',['Rīga–Jūrmala highway','Rīgas–Jūrmalas šoseja']],['purv',['Purvciems at night','Purvciems naktī']],['spilve',['Spilve airfield','Spilves lidlauks']],['daug',['Daugavpils fortress','Daugavpils cietoksnis']],['bik',['Biķernieki track','Biķernieku trase']],['jelg',['Jelgava','Jelgava']],['kuld',['Kuldīga','Kuldīga']],['liep',['Liepāja Karosta','Liepājas Karosta']],['vent',['Ventspils port','Ventspils osta']],['sig',['Sigulda','Sigulda']],['rez',['Latgale','Latgale']],['ludza',['Ludza castle hill','Ludzas pilskalns']],['kras',['Krāslava, Daugava bends','Krāslava, Daugavas loki']],['mad',['Madona, Gaiziņkalns','Madona, Gaiziņkalns']],['gulb',['Gulbene narrow gauge','Gulbenes bānītis']],['aluk',['Alūksne lakeside','Alūksnes ezermala']],['sald',['Saldus','Saldus']],['tals',['Talsi hills','Talsu pauguri']],['dob',['Dobele lilacs','Dobeles ceriņi']],['bausk',['Bauska','Bauska']],['tuk',['Tukums','Tukums']],['jekab',['Jēkabpils','Jēkabpils']],['ces',['Cēsis castle','Cēsu pils']],['valm',['Valmiera','Valmiera']],['olaine',['Olaine factories','Olaines rūpnīcas']],['ogre',['Ogre, Blue Hills','Ogre, Zilie kalni']],['salas',['Salaspils dam','Salaspils HES']]];
@@ -2626,12 +2693,12 @@ function render(){document.documentElement.lang=S.lang==='lv'?'lv':'en';
   $('#money').textContent=S.admin?'∞':eur(S.money);$('#cashL').textContent=T('Cash','Piķis');
   $('#adm').innerHTML=S.admin?'<span class="badge">ADMIN</span>':'';
   $('#wins').innerHTML=ico('cup')+T(`${S.wins} wins / ${S.races} races`,`${S.wins} savākti / ${S.races} braucieni`);if(!$('#cashP svg'))$('#cashP').insertAdjacentHTML('afterbegin',ico('coin'));
-  $('#rep').innerHTML=`★ ${T('Reputation','Respekts')} <b>${S.rep||0}</b>`;
-  $('#lang').textContent=S.lang==='lv'?'EN':'LV';$('#snd').textContent=muted?T('Sound off','Skaņa izsl.'):T('Sound on','Skaņa iesl.');$('#snd').setAttribute('aria-pressed',!muted);$('#mus').textContent=S.music?T('Music on','Mūzika iesl.'):T('Music off','Mūzika izsl.');$('#mus').setAttribute('aria-pressed',S.music);$('#nxs').title=T('Next song','Nākamā dziesma')+': '+SONGS[(MZ.song+1)%SONGS.length].t;$('#snd').textContent=muted?T('Sound off','Skaņa izsl.'):T('Sound on','Skaņa iesl.');
+  $('#rep').innerHTML=`★ ${MOB?'':T('Reputation','Respekts')} <b>${S.rep||0}</b>`;
+  $('#lang').textContent=S.lang==='lv'?'EN':'LV';$('#snd').textContent=muted?T('Sound off','Skaņa izsl.'):T('Sound on','Skaņa iesl.');$('#snd').setAttribute('aria-pressed',!muted);$('#mus').textContent=S.music?T('Music on','Mūzika iesl.'):T('Music off','Mūzika izsl.');$('#mus').setAttribute('aria-pressed',S.music);$('#snd').textContent=MOB?(muted?'🔇':'🔊'):muted?T('Sound off','Skaņa izsl.'):T('Sound on','Skaņa iesl.');$('#nxs').title=T('Next song','Nākamā dziesma')+': '+SONGS[(MZ.song+1)%SONGS.length].t;$('#snd').setAttribute('aria-label',muted?T('Sound off','Skaņa izsl.'):T('Sound on','Skaņa iesl.'));
 
   $('#gasS').textContent=T('hold to rev','turi, lai pagāzētu');$('#nosS').textContent=T('once','vienreiz');$('#shL').textContent=T('LAUNCH / SHIFT','STARTS / ĀTRUMS');$('#shS').textContent=T('tap','spied');$('#bGas').firstChild.textContent=T('GAS','GĀZE');
-  $('#keys').textContent=mode==='free'?T('Keyboard: ↑ ↓ gas and brake, A D lane, E Q gears, H horn, R radio, 1–6 presets, P pause, N next, + − volume','Tastatūra: ↑ ↓ gāze un bremze, A D josla, E Q ātrumi, H taure, R radžiņš, 1–6 pogas, P pauze, N nākamā, + − skaļums'):mode==='drift'?T('Keyboard: A and D, or ← and →. Throw the car into the corner, then flick it the other way to link the next one. C changes the view.','Tastatūra: A un D vai ← un →. Iemet vāģi līkumā, tad pārmet uz otru pusi un sasien ar nākamo. C pārslēdz skatu.'):T('Keyboard: hold ↑ or W to rev · Space or → to launch and shift up · N for nitrous','Tastatūra: turi ↑ vai W · Atstarpe vai → startam un ātrumiem · N nitro');
-  $('#skip').textContent=mode==='drift'?T('Give up','Padoties'):mode==='free'?T('End drive','Beigt braucienu'):T('Leave race','Laisties prom');$('#fbL').textContent=T('BRAKE','BREMZE');$('#fgL').textContent=T('GAS','GĀZE');$('#flL').textContent=T('LANE','JOSLA');$('#frL').textContent=T('RADIO','RADŽIŅŠ');$('#fhL').textContent=T('HORN','PĪPINĀT');$('#fhS').textContent=(MOB?'':'H ')+T('×3 = race','×3 = rubilovs');$('#rot').textContent=T('Turn your phone sideways for a bigger picture.','Pagriez telefonu šķērsām, būs lielāka bilde.');
+  $('#keys').textContent=mode==='free'?T('Keyboard: ↑ ↓ gas and brake, A D lane, E Q gears, H horn, R radio, 1–6 presets, P pause, N next, + − volume','Tastatūra: ↑ ↓ gāze un bremze, A D josla, E Q ātrumi, H taure, R radžiņš, 1–6 pogas, P pauze, N nākamā, + − skaļums'):mode==='drift'?T('Keyboard: W or ↑ gas, S or ↓ brake and reverse, A D or ← → steer, Space handbrake, C view. Let go of the steering and the car straightens out.','Tastatūra: W vai ↑ gāze, S vai ↓ bremze un atpakaļgaita, A D vai ← → stūre, Atstarpe rokene, C skats. Atlaid stūri, un vāģis pats iztaisnosies.'):T('Keyboard: hold ↑ or W to rev · Space or → to launch and shift up · N for nitrous','Tastatūra: turi ↑ vai W · Atstarpe vai → startam un ātrumiem · N nitro');
+  $('#dGl').textContent=T('GAS','GĀZE');$('#dBl').textContent=T('BRAKE','BREMZE');$('#dHl').textContent=T('HANDBRAKE','ROKENE');$('#dVw').textContent=T('VIEW','SKATS');$('#skip').textContent=mode==='drift'?DR&&DR.lake?T('Back to garage','Uz garāžu'):T('Give up','Padoties'):mode==='free'?T('End drive','Beigt braucienu'):T('Leave race','Laisties prom');$('#fbL').textContent=T('BRAKE','BREMZE');$('#fgL').textContent=T('GAS','GĀZE');$('#flL').textContent=T('LANE','JOSLA');$('#frL').textContent=T('RADIO','RADŽIŅŠ');$('#fhL').textContent=T('HORN','PĪPINĀT');$('#fhS').textContent=(MOB?'':'H ')+T('×3 = race','×3 = rubilovs');$('#rot').textContent=T('Turn your phone sideways for a bigger picture.','Pagriez telefonu šķērsām, būs lielāka bilde.');
   $('#foot').textContent=T('Specs and part gains are based on typical real figures, rounded for the game. Progress is saved in this browser only.','Cipari ņemti no reāliem vāģiem un spēlei noapaļoti. Seivs glabājas tikai šajā pārlūkā.');
   $('#tabs').innerHTML=[['garage',T('Garage','Garāža')],['tune',T(MOB?'Tuning':'Performance','Tjūnings')],['body',T('Body shop','Bleķi')],['race',T('Races','Rubilovs')],['market',T('Computer','Kompis')],['settings',T('Settings','Štelles')]].map(([k,l])=>`<button class="btn" data-a="tab" data-v="${k}" aria-current="${tab===k}">${ico(k)}${l}</button>`).join('');
   document.body.classList.toggle('shop',tab==='body'&&mode==='garage');
@@ -2794,7 +2861,7 @@ function pRace(){const o=cur(),b=best(o),L=mapSel?LOCS.find(l=>l.id===mapSel):nu
   if(S.rmode!=='free')return sw+pStory();
   return sw+`<h2>${T('Map of Latvia','Latvijas karte')}</h2><p class="dim">${T('Orange places have a race tonight. Click a place to race, watch a race or just drive. The races move after every race, or wait for the next night.','Oranžajās vietās šovakar rubās. Spied uz vietas, lai rubītos, paskatītos vai vienkārši pavizinātos. Vietas mainās pēc katra brauciena, vai gaidi nākamo nakti.')} ${T('Your car','Tavs vāģis')}: 1/4 ≈ ${f2(b.et4)} s.</p>
   ${noDrive(o)?`<p class="warn">${noDrive(o)}</p>`:''}
-  <div class="ev drp"><div><h4>${T('Snow drift','Sniega slīpēšana')}</h4><p>${(x=>MOB?x.replace('with A and D','with the ◄ and ► buttons').replace('ar A un D','ar ◄ un ►'):x)(T('About 30 seconds of icy forest road with random hairpins, sweepers and chicanes. Slide with A and D. Big angles, edges and linked corners raise the score, and the score decides if you get 10 or 20 reputation. Touch the ditch and it is over. Winter tyres help.','Kādas 30 sekundes pa ledainu meža ceļu: matadatas, garie loki un čikānes uz dullo. Slīpē šķērsām ar A un D. Liels leņķis, braukšana gar malu un sasieti līkumi dod punktus, un punkti izšķir, vai dabūsi 10 vai 20 respekta. Ielidosi grāvī, un čau. Ziemenes palīdz.'))}${S.drW?` <span class="dim">${T('Finished','Pabeigts')}: ${S.drW} · ${T('best score','labākais rezultāts')}: ${S.drP||0}</span>`:''}</p></div><div>${viewPick(o)}</div><button class="btn acc" data-a="drift" ${noDrive(o)?'disabled':''}>${T('Start drifting','Sākt slīpēt')}</button></div>
+  <div class="ev drp"><div><h4>${T('Snow drift','Sniega slīpēšana')}</h4><p>${(T('Icy forest road with random hairpins, sweepers and chicanes. You have the wheel, gas, brake and handbrake, so take it any way you like. Big angles, edges and linked corners raise the score, and the score decides if you get 10 or 20 reputation. The soft edge slows you down, the ditch ends it. The frozen lake is just for fun: no finish, no ditch, no reputation. Winter tyres help.','Ledains meža ceļš: matadatas, garie loki un čikānes uz dullo. Tev ir stūre, gāze, bremze un rokene, slīpē kā gribi. Liels leņķis, braukšana gar malu un sasieti līkumi dod punktus, un punkti izšķir, vai dabūsi 10 vai 20 respekta. Mīkstā mala piebremzē, grāvis pieliek punktu. Aizsalušais ezers ir tīri priekam: ne finiša, ne grāvja, ne respekta. Ziemenes palīdz.'))}${S.drW?` <span class="dim">${T('Finished','Pabeigts')}: ${S.drW} · ${T('best score','labākais rezultāts')}: ${S.drF||0}</span>`:''}</p></div><div>${viewPick(o)}</div><button class="btn acc" data-a="drift" ${noDrive(o)?'disabled':''}>${T('Start drifting','Sākt slīpēt')}</button><button class="btn" data-a="drift" data-v="lake" ${noDrive(o)?'disabled':''}>${T('Frozen lake','Aizsalis ezers')}</button>${S.lkP?`<span class="dim">${T('Lake record','Ezera rekords')}: ${S.lkP}</span>`:''}</div>
   <div class="mapw"><div class="map"><canvas id="map" width="${MW}" height="${MH}" aria-label="${T('Map of Latvia','Latvijas karte')}"></canvas>
    <span class="msea" style="left:1%;top:41%">${T('Baltic Sea','Baltijas jūra')}</span><span class="msea" style="left:33%;top:24%">${T('Gulf of Riga','Rīgas līcis')}</span>
    ${LOCS.map(l=>{const ev=EVENTS.find(e=>e.id===l.ev),on=ev&&S.act.includes(ev.id),[x,y]=proj(l.lon,l.lat);return`<button class="mk${on?' on':''}${l.lab?' '+l.lab:''}" style="left:${(x/MW*100).toFixed(2)}%;top:${(y/MH*100).toFixed(2)}%" data-a="loc" data-v="${l.id}" aria-pressed="${mapSel===l.id}"><i></i><span>${T(...l.n)}</span></button>`}).join('')}</div>
@@ -2847,7 +2914,7 @@ function shopSite(o){const c=S.shc??'eng',cats=[['eng',T('Engines','Motori')],..
   <div class="shf">© Tjūnings24.lv · ${T('Prices include fitting. Free delivery to any garage cooperative.','Uzlikšana iekļauta cenā. Uz jebkuru garāžu kooperatīvu vedam par brīvu.')}</div></div>`}
 function pSettings(){
   const on=(v)=>v?'true':'false';
-  return`<div class="grid2"><div><h2>${T('Settings','Štelles')}</h2>
+  return`<div class="grid2"><div><h2>${T('Settings','Štelles')} <small class="dim" style="font-size:16px">v${VER}</small></h2>
   <h3>${T('Language','Valoda')}</h3><div class="btns"><button class="btn" data-a="setlang" data-v="en" aria-pressed="${on(S.lang!=='lv')}">English</button><button class="btn" data-a="setlang" data-v="lv" aria-pressed="${on(S.lang==='lv')}">Latviešu</button></div>
   <h3>${T('Controls','Vadība')}</h3><p class="dim">${T('Phones and tablets get the touch version on their own. Switch it here if the game guessed wrong.','Telefoniem un planšetēm skārienvadība ieslēdzas pati. Ja spēle nošāva garām, pārslēdz te.')}</p><div class="btns">${[['auto',T('Automatic','Automātiski')],['mob',T('Phone','Telefons')],['pc',T('Computer','Kompis')]].map(([k,l])=>`<button class="btn" data-a="ctl" data-v="${k}" aria-pressed="${on((S.ctl||'auto')===k)}">${l}</button>`).join('')}</div>
   <h3>${T('Sound','Skaņa')}</h3><div class="btns"><button class="btn" data-a="sound" aria-pressed="${on(!muted)}">${muted?T('All sound off','Visa skaņa izslēgta'):T('All sound on','Visa skaņa ieslēgta')}</button></div>
@@ -2966,8 +3033,9 @@ function act(a,v){if(/^r[a-z]+$/.test(a)&&!['race','reset','rmode','repair'].inc
   if(a==='frwx'){FRsel.wx=+v}
   if(a==='frauto'){FRsel.auto=!FRsel.auto}
   if(a==='free'){startFree();return}
+  if(a==='dflip'){if(DR){S.dview=DR.fp=DR.fp?0:1;save()}return}
   if(a==='dview'){S.dview=+v;save();render();return}
-  if(a==='drift'){startDrift(v==null?0:+v);return}
+  if(a==='drift'){startDrift(v==='lake'?v:v==null?0:+v);return}
   if(a==='strace'){const[i,k]=v.split(':');startStory(+i,k==='b'?'b':+k);return}
   if(a==='storygo'){$('#modal').hidden=true;tab='race';S.rmode='story';leaveRace();save();return}
   if(a==='stc'){ST().sel=+v}
@@ -3001,6 +3069,9 @@ $('#bNos').addEventListener('pointerdown',e=>{e.preventDefault();nos()});
 document.addEventListener('keydown',e=>{if(mode==='drift'&&DR){const k=e.key;
     if(k==='a'||k==='A'||k==='ArrowLeft'){dkeys.l=true;if($('#modal').hidden)e.preventDefault()}
     else if(k==='d'||k==='D'||k==='ArrowRight'){dkeys.r=true;if($('#modal').hidden)e.preventDefault()}
+    else if(k==='w'||k==='W'||k==='ArrowUp'){keys.gas=true;if($('#modal').hidden)e.preventDefault()}
+    else if(k==='s'||k==='S'||k==='ArrowDown'){keys.brake=true;if($('#modal').hidden)e.preventDefault()}
+    else if(k===' '){if($('#modal').hidden){dkeys.hb=true;e.preventDefault()}}
     else if((k==='c'||k==='C')&&!e.repeat){S.dview=DR.fp=DR.fp?0:1;save()}
     else if(k==='Escape'){$('#modal').hidden=true;leaveRace()}return}
   if(mode==='free'&&FR){const k=e.key;
@@ -3024,24 +3095,30 @@ document.addEventListener('keydown',e=>{if(mode==='drift'&&DR){const k=e.key;
   else if(k===' '||k==='ArrowRight'||k==='d'||k==='D'){e.preventDefault();if(!e.repeat&&$('#modal').hidden)launchOrShift()}
   else if(k==='n'||k==='N')nos();
   else if(k==='Escape'&&RC&&RC.ended)leaveRace()});
-document.addEventListener('keyup',e=>{if(e.key==='a'||e.key==='A'||e.key==='ArrowLeft')dkeys.l=false;if(e.key==='d'||e.key==='D'||e.key==='ArrowRight')dkeys.r=false;if(e.key==='ArrowUp'||e.key==='w'||e.key==='W')keys.gas=false;if(e.key==='ArrowDown'||e.key==='s'||e.key==='S')keys.brake=false});
-for(const[id,k]of[['#dL','l'],['#dR','r']]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();dkeys[k]=true;audioInit()});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>dkeys[k]=false))}
-{const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;audioInit()});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[k]=false))};hold('#fGas','gas');hold('#fBrake','brake');
+document.addEventListener('keyup',e=>{if(e.key===' '){if(mode==='drift'&&$('#modal').hidden)e.preventDefault();dkeys.hb=false}if(e.key==='a'||e.key==='A'||e.key==='ArrowLeft')dkeys.l=false;if(e.key==='d'||e.key==='D'||e.key==='ArrowRight')dkeys.r=false;if(e.key==='ArrowUp'||e.key==='w'||e.key==='W')keys.gas=false;if(e.key==='ArrowDown'||e.key==='s'||e.key==='S')keys.brake=false});
+/* pedals: a thumb can slide from one to the next, and on the border it presses both */
+const roll=L=>{const on={},els=L.map(q=>$(q[0])),upd=()=>L.forEach((q,i)=>{const d=Object.values(on).some(p=>{const r=els[i].getBoundingClientRect();return p[0]>r.left-9&&p[0]<r.right+9&&p[1]>r.top-9&&p[1]<r.bottom+9});if(d!==!!q[2]){q[2]=d;q[1](d);els[i].classList.toggle('dn',d)}});
+  els.forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();try{b.setPointerCapture(e.pointerId)}catch(x){}on[e.pointerId]=[e.clientX,e.clientY];upd()});b.addEventListener('pointermove',e=>{if(on[e.pointerId]){on[e.pointerId]=[e.clientX,e.clientY];upd()}});['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,e=>{if(on[e.pointerId]){delete on[e.pointerId];upd()}}))});};
+roll([['#dGas',d=>keys.gas=d],['#dBr',d=>keys.brake=d],['#dHb',d=>dkeys.hb=d]]);roll([['#fGas',d=>keys.gas=d],['#fBrake',d=>keys.brake=d]]);
+{const p=$('#dS'),kn=p.querySelector('i');let id=null;const set=q=>{dkeys.ax=Math.abs(q)<.06?0:q;kn.style.left=50+q*36+'%';p.setAttribute('aria-valuenow',Math.round(q*100))},mv=e=>{const r=p.getBoundingClientRect();set(clamp((e.clientX-r.left-r.width/2)/(r.width*.36),-1,1))};
+ p.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();id=e.pointerId;try{p.setPointerCapture(id)}catch(x){}mv(e)});p.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>p.addEventListener(t,e=>{if(e.pointerId===id){id=null;set(0)}}))}
+{const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;audioInit()});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[k]=false))};
  $('#fUp').addEventListener('pointerdown',e=>{e.preventDefault();shiftFree(1,1)});$('#fDn').addEventListener('pointerdown',e=>{e.preventDefault();shiftFree(-1,1)});
  $('#fLane').addEventListener('pointerdown',e=>{e.preventDefault();if(FR)FR.lane=1-FR.lane});$('#fAuto').addEventListener('pointerdown',e=>{e.preventDefault();if(FR){FR.auto=!FR.auto;document.body.classList.toggle('fauto',FR.auto)}});$('#fHorn').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();honk()})}
-window.addEventListener('blur',()=>{dkeys.l=dkeys.r=false;keys.gas=false;keys.brake=false;GE.rev=false});
+window.addEventListener('blur',()=>{dzero();GE.rev=false});
 document.addEventListener('pointerdown',e=>{audioInit();if(e.target.closest('#rev')&&GE.on){e.preventDefault();GE.rev=true}});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>GE.rev=false));
 document.addEventListener('keydown',()=>audioInit(),{once:true});
 ['pointerup','touchend','click'].forEach(t=>document.addEventListener(t,()=>{if(MOB)audioInit()}));
-document.querySelectorAll('#ctrl .btn,#fctrl .btn,#dctrl .btn').forEach(b=>{b.addEventListener('pointerdown',()=>b.classList.add('dn'));['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>b.classList.remove('dn')))});
+document.querySelectorAll('#ctrl .btn,#fctrl .btn:not(#fGas):not(#fBrake)').forEach(b=>{b.addEventListener('pointerdown',()=>b.classList.add('dn'));['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>b.classList.remove('dn')))});
 document.addEventListener('contextmenu',e=>{if(MOB&&(mode!=='garage'||e.target.closest('#rev')))e.preventDefault()});
-document.addEventListener('visibilitychange',()=>{if(!MOB)return;dkeys.l=dkeys.r=keys.gas=keys.brake=false;GE.rev=false;if(AU.ctx){if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()}});
+document.addEventListener('visibilitychange',()=>{if(!MOB)return;dzero();GE.rev=false;if(AU.ctx){if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()}});
 
 /* leaving or hiding the page saves; a second open tab takes over the newer progress instead of overwriting it */
 window.addEventListener('pagehide',()=>save());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue||mode!=='garage')return;const j=load();if(j){S=j;prep();PREV=null;render()}});
+if(/\.github\.io$/.test(location.hostname)){for(const[r,f]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=f;document.head.append(l)}}
 /* ---------- boot ---------- */
 function prep(){const F=fresh();for(const k in F)if(S[k]===undefined)S[k]=F[k];stMigrate();
 S.cars.forEach(c=>{purgeInvalid(c);if(!c.cos)c.cos={};if(!c.mt)c.mt={oil:rnd(.4,.9),brk:rnd(.4,.9),belt:rnd(.3,.9),plug:rnd(.4,.9)};if(!c.pq)c.pq={}});
