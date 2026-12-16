@@ -4,13 +4,16 @@ A pixel-art drag racing and car tuning game set in Latvia. It runs in the browse
 
 ![Body shop](screenshots/body-shop.png)
 
-- Story mode: 11 cities, each with its own boss
+- Story mode: 27 stops across Latvia, each with its own boss
 - Free ride with traffic, speed cameras and police chases
-- Snow drifting
+- Snow drifting with hairpins, linked corners and scores, seen from behind the car or from behind the wheel with each car's own dashboard
+- A car radio in free ride for YouTube links, Spotify links and your own music files
 - Engine tuning, used parts and a body shop with about 100 parts
-- 33 cars
+- 34 cars
 
 ![Snow drifting](screenshots/drift.png)
+
+![Behind the wheel](screenshots/cockpit.png)
 
 ## Play
 
@@ -20,17 +23,24 @@ Open `index.html` in a browser. There is nothing to install or build.
 |---|---|
 | Race | hold `↑` or `W` to rev, `Space` or `→` to launch and shift, `N` for nitrous |
 | Free ride | `W` / `S` gas and brake, `A` / `D` change lane, `E` / `Q` shift, `G` automatic, `H` horn |
-| Drift | `A` / `D` or `←` / `→` |
+| Radio | `R` open, `1`–`6` presets, `P` pause, `N` next, `+` / `-` volume |
+| Drift | `A` / `D` or `←` / `→`, `C` changes the view |
 
 Phones and tablets get touch buttons automatically.
 
+## Radio
+
+![Car radio](screenshots/radio.png)
+
+Press LINK on the radio, paste a YouTube or Spotify link and save it to one of six buttons. Links need the game to run from a website such as GitHub Pages; YouTube refuses to play in a file opened from disk. Spotify plays full songs only if you are logged in to Spotify in the same browser, otherwise a 30-second preview. Your own music files work everywhere and never leave your device.
+
 ## Progress
 
-Progress saves automatically in your browser. Settings has a save file you can download and load on another device. Nothing is sent anywhere, and there are no accounts. The fonts load from Google Fonts.
+Progress saves automatically in your browser. Settings has a save file you can download and load on another device. The game has no accounts and sends no progress anywhere. The fonts load from Google Fonts. The radio connects to YouTube or Spotify only after you press play on one of their links, and their own terms and privacy rules apply there.
 
 ## Latviski
 
-Pikseļu rubilovs pa Latviju: pērc vāģi sludinājumos, štellē, slīpē pa sniegu un savāc visus vietējos bosus. Atver `index.html` pārlūkā un brauc. Seivs glabājas tavā pārlūkā.
+Pikseļu rubilovs pa Latviju: pērc vāģi sludinājumos, štellē, slīpē pa sniegu (arī pie stūres no iekšpuses), klausies radžiņu un savāc visus vietējos bosus. Atver `index.html` pārlūkā un brauc. Seivs glabājas tavā pārlūkā.
 
 ## Note
 
