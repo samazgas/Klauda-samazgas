@@ -20,6 +20,27 @@ A pixel-art drag racing and car tuning game set in Latvia. It runs in the browse
 - Ghost races against your best recorded run, with codes you can send to a friend
 - Project cars from the classifieds: buy a dead shell, find the missing parts, hear the first start
 - Street meets at night: show off your car and do roll races for cash side bets
+- Number plates: rare plates from an auction site, and stolen or unregistered plates make the police chase you at any speed
+- Car history checks on BikeHorizontal before you buy: rolled-back mileage, hidden crashes, stolen cars
+- Garage equipment: car lift, welder, parts washer and a second bay
+- Atsitējs.lv, a car forum with rumours, rare cars for sale and secret races
+- Tyre wear, burnouts before the lights for extra grip, and launch control
+- Ignition timing you set by hand, with dyno sessions that show where the engine starts to knock
+- Customer jobs: diagnose locals' cars from the symptoms, with reviews on the forum
+- Seasons: spring potholes, hot summers, rainy autumns and salty winters
+- Bracket nights: an 8-car knockout with three rounds in one evening
+- A rival crew, the Ķengarags Wolves, who challenge you and fight you for a sponsor
+- Villages between the big cities: optional short races and a rest stop with cheap fuel, rust repair, used tyres, barn finds or a sauna
+- The police wanted level fades over a few nights
+- Badges for 35 goals and a jobs board with three small paid tasks
+- Photo mode with day, night, old-photo and neon looks
+- Name your cars; each car keeps its own race record, which follows it when you sell it
+- Fuel smuggling runs from the border, car shows at street meets, and night or day races
+- Hire a mechanic, keep a box of spare parts, and watch out for fake used parts
+- Rally stages in the villages, your own tuning shop, and endurance nights on one tank
+- Story part 2: a Baltic tour through Estonia and Lithuania, with border checks on your plates
+- Real rally: its own car physics on gravel, mud and snow, stages built from pace notes, and a co-driver who reads them out
+- Rally parts (gravel tyres, rally suspension) and forest rally stages at villages in free ride
 - Menus that look like an old, oil-stained workshop manual, with handwritten notes, in light or dark paper
 - Engine tuning, used parts and a body shop with about 180 parts
 - 34 cars
