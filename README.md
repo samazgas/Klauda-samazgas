@@ -4,11 +4,23 @@ A pixel-art drag racing and car tuning game set in Latvia. It runs in the browse
 
 ![Body shop](screenshots/body-shop.png)
 
+- Console-style menus inspired by early-2000s street racing games: framed main menu with a curved car info panel over the garage, a race select screen with a dark road map of Latvia, a crosshair on the chosen place and a picture of each location
 - Story mode: 27 stops across Latvia, each with its own boss
 - Free ride with traffic, speed cameras and police chases, up to four lanes in the big cities, petrol stations, small towns and villages with local racers
 - Fuel: 95, 98, 100, E85, diesel, tractor diesel and worse, each with its own effect on power and wear
+- A dashboard strip under the road in races and free ride, with each car's own real-life gauge cluster (speedometer scale, redline, colours, odometer, a boost gauge with a turbo), shift lights, gear and status panels
 - Snow drifting with real steering, gas, brake and handbrake, on forest roads or freely on a frozen lake. Power, weight and drive type change how each car slides. Seen from behind the car or from behind the wheel with each car's own dashboard
 - A car radio in free ride for YouTube links, Spotify links and your own music files
+- A garage radio with four made-up Latvian stations and their hosts
+- Pink slip races in the story: bet your car against a rival's car and the winner keeps both
+- Swap engines between your own cars: tuning parts, wear and the gauge cluster go with the engine
+- Rust that grows over winter and shows on the car, and welding at the body shop
+- A logbook with every race, fine and deal, best times per place and money in and out
+- Weekly events with a new rule every 7 nights and trophies for the garage wall
+- Ghost races against your best recorded run, with codes you can send to a friend
+- Project cars from the classifieds: buy a dead shell, find the missing parts, hear the first start
+- Street meets at night: show off your car and do roll races for cash side bets
+- Menus that look like an old, oil-stained workshop manual, with handwritten notes, in light or dark paper
 - Engine tuning, used parts and a body shop with about 180 parts
 - 34 cars
 
