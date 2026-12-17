@@ -41,6 +41,7 @@ A pixel-art drag racing and car tuning game set in Latvia. It runs in the browse
 - Story part 2: a Baltic tour through Estonia and Lithuania, with border checks on your plates
 - Real rally: its own car physics on gravel, mud and snow, stages built from pace notes, and a co-driver who reads them out
 - Rally parts (gravel tyres, rally suspension) and forest rally stages at villages in free ride
+- Rally is its own race type: 12 stages on a map, each medal opens the next, plus random practice stages
 - Menus that look like an old, oil-stained workshop manual, with handwritten notes, in light or dark paper
 - Engine tuning, used parts and a body shop with about 180 parts
 - 34 cars
